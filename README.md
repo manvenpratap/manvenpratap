@@ -5,8 +5,9 @@
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=2C5364&center=true&vCenter=true&width=700&lines=Securities+%26+Fintech+BA+%2B+Development+Lead;14%2B+years+at+TCS+BaNCS;Java+%E2%80%A2+TypeScript+%E2%80%A2+Python;Building+tools+that+handle+real+money)](https://git.io/typing-svg)
 
 **Securities & Fintech BA + Development Lead — 14+ years at TCS BaNCS**
-**Moving to full-time freelance from July 2027 · India & global · IST**
+**Open to senior full-time roles & freelance from July 2027 · India & global · IST**
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/manvenpratapsingh/)
 [![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/manvenpratap/JavaLens)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://github.com/manvenpratap/CricOS)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/manvenpratap/Vaultra)
@@ -19,7 +20,7 @@
 > I build production-grade tools that handle money, data, and scale — not demo apps.
 > SME in securities order-trade processing, portfolio valuations, corporate actions, and crypto trading / staking, with onsite delivery in Switzerland, Israel, and Myanmar.
 
-👉 **Looking to hire me?** Start with a paid 3–5 day audit — **$800–$1,500 / ₹65,000–₹1,25,000**. You get a written plan, not a sales call.
+👉 **Looking to hire me?** Start with a paid 3–5 day audit — **$800–$1,500 / ₹65,000–₹1,25,000**. You get a written plan, not a sales call. Also open to senior full-time roles — BA / Development Lead in securities, fintech, and enterprise Java.
 
 ---
 
@@ -106,7 +107,8 @@ Working MVPs in 4–6 weeks, with weekly demos.
 ## 📫 Get in touch
 
 - GitHub: [@manvenpratap](https://github.com/manvenpratap)
-- Open to: full-time freelance from July 2027, India & global, IST hours — paid audits starting July 2027
+- LinkedIn: [manvenpratapsingh](https://www.linkedin.com/in/manvenpratapsingh/)
+- Open to: senior full-time roles & freelance from July 2027, India & global, IST hours — paid audits starting July 2027
 - Best first step: tell me the one workflow you want fixed, and I’ll propose a paid audit for it.
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,100:2C5364&height=120&section=footer" />
