@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="220" viewBox="0 0 580 220">
+<rect width="580" height="220" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+<rect width="580" height="6" rx="3" fill="#A78BFA"/>
+<text x="28" y="48" font-family="monospace" font-size="13" letter-spacing="2" fill="#A78BFA">◈  CODE X-RAY</text>
+<text x="28" y="82" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#FFFFFF">JavaLens</text>
+<text x="28" y="118" font-family="sans-serif" font-size="15" fill="#CBD5E1">Precision Java AST static analysis</text>
+<text x="28" y="146" font-family="sans-serif" font-size="15" fill="#CBD5E1">Call graphs • field-mutation tracing</text>
+<text x="28" y="174" font-family="sans-serif" font-size="15" fill="#94A3B8">Zero dependencies  •  Java 17+ • Compiler Tree API</text>
+<text x="28" y="205" font-family="monospace" font-size="12" fill="#A78BFA">OPEN REPO →</text>
+</svg>

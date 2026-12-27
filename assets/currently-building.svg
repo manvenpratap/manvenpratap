@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" viewBox="0 0 1200 90">
+<rect width="1200" height="90" rx="12" fill="#111827" stroke="#D4AF37" stroke-width="1"/>
+<circle cx="50" cy="45" r="8" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="75" y="52" font-family="monospace" font-size="16" letter-spacing="2" fill="#D4AF37">CURRENTLY BUILDING</text>
+<text x="75" y="76" font-family="sans-serif" font-size="15" fill="#E5E7EB">AI-assisted MVPs &amp; paid audits — idea to working app in 4–6 weeks. Next availability: July 2027.</text>
+</svg>

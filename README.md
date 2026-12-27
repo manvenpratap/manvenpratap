@@ -1,22 +1,6 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,100:2C5364&height=180&section=header&text=Manvendra%20Pratap%20Singh&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38" />
+![Manvendra Pratap Singh — The Trading Floor](assets/header.svg)
 
-<div align="center">
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=2C5364&center=true&vCenter=true&width=750&lines=I+turn+ideas+into+working+software;AI-assisted.+Senior-reviewed.;14%2B+years+at+TCS+BaNCS;Java+%E2%80%A2+TypeScript+%E2%80%A2+Python)](https://git.io/typing-svg)
-
-**I turn ideas into working software — fast, with AI, and with senior judgment**
-**Securities & Fintech BA + Development Lead — 14+ years at TCS BaNCS**
-**Open to senior full-time roles & freelance · India & global · IST — from July 2027, or earlier for the right role**
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/manvenpratapsingh/)
-[![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/manvenpratap/JavaLens)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://github.com/manvenpratap/CricOS)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/manvenpratap/Vaultra)
-[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://github.com/manvenpratap/ProjectPulse)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://github.com/manvenpratap/CricOS)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://github.com/manvenpratap/Vaultra)
-
-</div>
+![Currently building](assets/currently-building.svg)
 
 > I build production-grade tools that handle money, data, and scale — not demo apps.
 > AI makes me faster. Fourteen years of building securities and enterprise systems decides *what* to build, *how* it should work, and *whether it can be trusted*.
@@ -24,18 +8,7 @@
 
 👉 **Got an idea?** Start with a paid 3–5 day audit / discovery — **$800–$1,500 / ₹65,000–₹1,25,000**. You leave with a working plan and a scoped build, not a sales call. Also open to senior full-time roles — BA / Development Lead in securities, fintech, and enterprise Java.
 
----
-
-## 📊 GitHub at a glance
-
-<div align="center">
-
-![Manvendra's GitHub stats](https://github-readme-stats.vercel.app/api?username=manvenpratap&show_icons=true&theme=tokyonight&hide_border=true&count_private=false)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=manvenpratap&layout=compact&theme=tokyonight&hide_border=true)
-
-![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=manvenpratap&theme=tokyonight&hide_border=true)
-
-</div>
+![The journey](assets/journey.svg)
 
 ---
 
@@ -93,17 +66,12 @@ Working MVPs in 4–6 weeks, with weekly demos.
 
 ---
 
-## ⭐ Featured work
+## ⭐ Featured work — custom cards, not generic pins
 
-<div align="center">
-
-[![Vaultra](https://github-readme-stats.vercel.app/api/pin/?username=manvenpratap&repo=Vaultra&theme=tokyonight&hide_border=true)](https://github.com/manvenpratap/Vaultra)
-[![CricOS](https://github-readme-stats.vercel.app/api/pin/?username=manvenpratap&repo=CricOS&theme=tokyonight&hide_border=true)](https://github.com/manvenpratap/CricOS)
-
-[![ProjectPulse](https://github-readme-stats.vercel.app/api/pin/?username=manvenpratap&repo=ProjectPulse&theme=tokyonight&hide_border=true)](https://github.com/manvenpratap/ProjectPulse)
-[![JavaLens](https://github-readme-stats.vercel.app/api/pin/?username=manvenpratap&repo=JavaLens&theme=tokyonight&hide_border=true)](https://github.com/manvenpratap/JavaLens)
-
-</div>
+| | |
+|---|---|
+| [![Vaultra](assets/vaultra-card.svg)](https://github.com/manvenpratap/Vaultra) | [![CricOS](assets/cricos-card.svg)](https://github.com/manvenpratap/CricOS) |
+| [![ProjectPulse](assets/projectpulse-card.svg)](https://github.com/manvenpratap/ProjectPulse) | [![JavaLens](assets/javalens-card.svg)](https://github.com/manvenpratap/JavaLens) |
 
 | Project | What it is | Stack |
 |---|---|---|
@@ -113,6 +81,17 @@ Working MVPs in 4–6 weeks, with weekly demos.
 | [JavaLens](https://github.com/manvenpratap/JavaLens) | Precision Java AST static analysis, zero dependencies | Java 17+ |
 | [LogLens](https://github.com/manvenpratap/loglens) | Browser log analysis & telemetry workstation | HTML, JS |
 | [TallyPitch](https://github.com/manvenpratap/TallyPitch) | Grassroots cricket scoring, DLS, NRR, OBS overlays | HTML |
+
+---
+
+## 📊 GitHub at a glance
+
+<div align="center">
+
+![Manvendra's GitHub stats](https://github-readme-stats.vercel.app/api?username=manvenpratap&show_icons=true&theme=tokyonight&hide_border=true&count_private=false)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=manvenpratap&layout=compact&theme=tokyonight&hide_border=true)
+
+</div>
 
 ---
 
@@ -139,4 +118,4 @@ Working MVPs in 4–6 weeks, with weekly demos.
 - Open to: senior full-time roles & freelance from July 2027 — can resign immediately for the right role, 90-day notice — India & global, IST hours
 - Best first step: tell me the idea, or the one workflow you want fixed, and I’ll propose a paid audit for it.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,100:2C5364&height=120&section=footer" />
+![— Manvendra](assets/signature.svg)

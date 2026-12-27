@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200">
+<rect width="1200" height="200" fill="#0F172A" rx="16"/>
+<text x="40" y="42" font-family="monospace" font-size="14" letter-spacing="3" fill="#D4AF37">THE JOURNEY — WHERE I HAVE BUILT</text>
+<line x1="80" y1="110" x2="1120" y2="110" stroke="#334155" stroke-width="3"/>
+<g font-family="sans-serif" font-size="15" fill="#E5E7EB" text-anchor="middle">
+<circle cx="120" cy="110" r="14" fill="#D4AF37"/><text x="120" y="155" fill="#FFFFFF">Jamshedpur</text><text x="120" y="178" font-size="12" fill="#94A3B8">Home • BE, 2008–12</text>
+<circle cx="380" cy="110" r="14" fill="#22C55E"/><text x="380" y="155" fill="#FFFFFF">Yangon</text><text x="380" y="178" font-size="12" fill="#94A3B8">Myanmar • 2016</text>
+<circle cx="640" cy="110" r="14" fill="#60A5FA"/><text x="640" y="155" fill="#FFFFFF">Jerusalem</text><text x="640" y="178" font-size="12" fill="#94A3B8">Israel • 2016–18</text>
+<circle cx="900" cy="110" r="14" fill="#22C55E"/><text x="900" y="155" fill="#FFFFFF">Berne</text><text x="900" y="178" font-size="12" fill="#94A3B8">Switzerland • 2020–25</text>
+<circle cx="1100" cy="110" r="14" fill="#D4AF37"/><text x="1100" y="155" fill="#FFFFFF">World</text><text x="1100" y="178" font-size="12" fill="#94A3B8">Remote • Global</text>
+</g>
+<text x="120" y="82" font-family="monospace" font-size="12" fill="#94A3B8" text-anchor="middle">START</text>
+<text x="1100" y="82" font-family="monospace" font-size="12" fill="#D4AF37" text-anchor="middle">NEXT →</text>
+</svg>
