@@ -38,7 +38,7 @@ I build production tools that handle money, data, and scale. AI makes me faster;
 <br />
 
 <a href="https://github.com/manvenpratap/CricOS">
-  <img alt="SPEC-03 CricOS — Cricket Operating System (3D Hawkeye Wagon Wheel, Live Match Cockpit, and Pitch Map Win Simulator)" src="assets/exhibit-03-cricos.png" width="100%" />
+  <img alt="SPEC-03 CricOS — Mobile Cricket Operating System (Live Match, Dark Scorer Pad, Wagon Wheel, Shot Picker, and Player Profile)" src="assets/exhibit-03-cricos.png" width="100%" />
 </a>
 
 <br />

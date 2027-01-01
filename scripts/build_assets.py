@@ -339,6 +339,7 @@ def make_exhibit_plate(
     image_specs: list[dict],
     size: tuple[int, int] = (1200, 760),
     is_private: bool = False,
+    layout: str = "auto",
 ) -> None:
     """Create a razor-sharp 90-degree Swiss-industrial Exhibit Plate."""
     W, H = size
@@ -385,7 +386,42 @@ def make_exhibit_plate(
     vw, vh = vx1 - vx0, vy1 - vy0
     draw.rectangle([vx0 - 1, vy0 - 1, vx1 + 1, vy1 + 1], outline=RULE_HI, width=1)
 
-    if len(image_specs) == 1:
+    if layout == "mobile_strip":
+        # Sleek row of portrait mobile device frames with dedicated bottom label bar
+        n = len(image_specs)
+        bar_h = 24
+        bezel = 6
+        phone_h = vh - bar_h - 14
+        phone_w = int(round(phone_h * 0.49))
+        card_w = phone_w + bezel * 2
+        gap = min(44, max(16, (vw - n * card_w) // max(1, n + 1)))
+        total_w = n * card_w + (n - 1) * gap
+        start_x = vx0 + (vw - total_w) // 2
+        top_y = vy0 + 7
+        # Subtle dark stage backdrop
+        draw.rectangle([vx0, vy0, vx1, vy1], fill=(8, 12, 18))
+        for idx, sp in enumerate(image_specs):
+            cx = start_x + idx * (card_w + gap)
+            src = Image.open(sp["path"]).convert("RGB")
+            if "crop" in sp:
+                l, t, r, b = sp["crop"]
+                sw, sh = src.size
+                src = src.crop((int(sw * l), int(sh * t), int(sw * r), int(sh * b)))
+            if sp.get("fit") == "contain":
+                framed = contain_fit(src, phone_w, phone_h - 2, bg=sp.get("bg", (10, 14, 22)))
+            else:
+                framed = cover_crop(src, phone_w, phone_h - 2, sp.get("fx", 0.5), sp.get("fy", 0.0))
+            # Outer hairline chassis + bezel
+            draw.rectangle([cx, top_y, cx + card_w, top_y + phone_h + bezel], fill=(16, 20, 26), outline=RED if idx == 0 else RULE_HI, width=1)
+            canvas.paste(framed, (cx + bezel, top_y + bezel))
+            # Label strip flush below device frame
+            if sp.get("tag"):
+                by0 = top_y + phone_h + bezel + 8
+                draw.rectangle([cx, by0, cx + card_w, by0 + bar_h], fill=PANEL, outline=RULE_HI, width=1)
+                dot_col = RED if idx == 0 else MUTED
+                draw.rectangle([cx + 10, by0 + 9, cx + 15, by0 + 14], fill=dot_col)
+                draw.text((cx + 22, by0 + 4), sp["tag"], font=f_mono_xs, fill=FG if idx == 0 else MUTED)
+    elif len(image_specs) == 1:
         sp = image_specs[0]
         src = Image.open(sp["path"]).convert("RGB")
         if "crop" in sp:
@@ -518,17 +554,20 @@ def main() -> None:
     make_exhibit_plate(
         ASSETS / "exhibit-03-cricos.png",
         spec_id="SPEC-03",
-        status_label="PUBLIC · REAL-TIME",
+        status_label="PUBLIC · MOBILE & REAL-TIME",
         title="CricOS: Cricket Operating System",
-        stack="TYPESCRIPT · FASTIFY · POSTGRES · SSE",
-        metrics="183 COMMITS · 42 MCC LAWS FSM",
-        caption="3D Hawkeye wagon wheel, live match cockpit, and pitch map win-probability simulator",
+        stack="TYPESCRIPT · FASTIFY · POSTGRES · SSE · MOBILE-FIRST PWA",
+        metrics="183 COMMITS · 42 MCC LAWS FSM · DARK STADIUM UI",
+        caption="Mobile-first dark scoring studio, 8-zone wagon wheel, shot picker sheet, and player profile",
         image_specs=[
-            {"path": CR / "3d_stadium_night.png", "tag": "3D HAWKEYE WAGON WHEEL", "crop": (0.19, 0.08, 0.99, 0.80), "fit": "contain", "bg": (6, 10, 18)},
-            {"path": CR / "desktop_theme_stadium.png", "tag": "LIVE MATCH COCKPIT", "crop": (0.0, 0.07, 0.72, 0.84), "fx": 0.45, "fy": 0.40},
-            {"path": CR / "flagship_pitch_map_win_simulator.png", "tag": "PITCH MAP & WIN SIM", "crop": (0.535, 0.07, 0.985, 0.80), "fit": "contain", "bg": (255, 255, 255)},
+            {"path": CR / "mobile_theme_stadium.png", "tag": "LIVE MATCH", "fy": 0.0},
+            {"path": CR / "mobile_scoring_studio.png", "tag": "SCORER PAD", "fy": 0.0},
+            {"path": CR / "mobile_wagon_wheel.png", "tag": "WAGON WHEEL", "fy": 0.0},
+            {"path": CR / "mobile_wagon_picker_sheet.png", "tag": "SHOT PICKER", "crop": (0.0, 0.13, 1.0, 1.0), "fit": "contain", "bg": (10, 14, 22)},
+            {"path": CR / "test_59_mobile_contrast_stadium.png", "tag": "PLAYER PROFILE", "crop": (0.0, 0.145, 1.0, 1.0), "fit": "contain", "bg": (10, 14, 20)},
         ],
         size=(1600, 748),
+        layout="mobile_strip",
     )
 
     make_exhibit_plate(
