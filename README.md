@@ -26,48 +26,48 @@ I build production tools that handle money, data, and scale. AI makes me faster;
 ### Selected Work
 
 <a href="https://github.com/manvenpratap/codelens">
-  <img alt="SPEC-01 CodeLens — Offline AST Intelligence (3D Software City, Call Hierarchy, and Blast-Radius Sankey)" src="assets/exhibit-01-codelens.gif" width="100%" />
+  <img alt="SPEC-01 CodeLens — Choreographed demo reel: 3D Software City, Call Hierarchy Graph, Blast-Radius Sankey, Change-Risk Hotspots, and Monaco AST Source" src="assets/exhibit-01-codelens.gif" width="100%" />
 </a>
 
 <br />
 
 <a href="https://github.com/manvenpratap/Vaultra">
-  <img alt="SPEC-02 Vaultra — Multi-Broker Trading & Indian Tax Desk (Margin Matrix, Stat-Arb Pair Basket, and Wealth & Opportunity Hub — Linear Theme)" src="assets/exhibit-02-vaultra.gif" width="100%" />
+  <img alt="SPEC-02 Vaultra — Choreographed demo reel (Linear theme, anonymized Demo Vaults A–D): Margin & Algos Hub, Wealth & Opportunity Hub, and Stat-Arb Pair Basket modal" src="assets/exhibit-02-vaultra.gif" width="100%" />
 </a>
 
 <br />
 
 <a href="https://github.com/manvenpratap/CricOS">
-  <img alt="SPEC-03 CricOS — Mobile Cricket Operating System (Live Match, Dark Scorer Pad, Wagon Wheel, Shot Picker, and Player Profile)" src="assets/exhibit-03-cricos.gif" width="100%" />
+  <img alt="SPEC-03 CricOS — 3D dark-mode mobile carousel demo: Live Match, Scorer Pad, 8-Zone Wagon Wheel, Shot Picker Sheet, and Player Profile" src="assets/exhibit-03-cricos.gif" width="100%" />
 </a>
 
 <br />
 
 <a href="https://github.com/manvenpratap/ProjectPulse">
-  <img alt="SPEC-04 ProjectPulse — Local-First PM Workstation (Executive Cockpit, Gantt Scheduler, and Resource Heatmap)" src="assets/exhibit-04-projectpulse.gif" width="100%" />
+  <img alt="SPEC-04 ProjectPulse — Vertical deck demo reel: Executive Steering Cockpit, Critical-Path Gantt, Resource Capacity Heatmap, and Boardpack Report" src="assets/exhibit-04-projectpulse.gif" width="100%" />
 </a>
 
 <br />
 
 <a href="https://github.com/manvenpratap/loglens">
-  <img alt="SPEC-05 LogLens — Browser Log Analyzer (Split Waterfall and Call Tree, Trace Topology, and SLA Latency Stats)" src="assets/exhibit-05-loglens.gif" width="100%" />
+  <img alt="SPEC-05 LogLens — Drill-down demo reel: Split Waterfall & Call Tree, Trace Topology Graph, SLA & Latency Stats, and Query Workbench" src="assets/exhibit-05-loglens.gif" width="100%" />
 </a>
 
 <br />
 
 <a href="https://github.com/manvenpratap/Synodix">
-  <img alt="SPEC-06 Synodix — Astrometric Observatory (9-Tradition Kundali Deck, Consensus Radar, and Corroboration Dossier)" src="assets/exhibit-06-synodix.gif" width="100%" />
+  <img alt="SPEC-06 Synodix — Card-depth demo reel: 9-Tradition Kundali Deck, Consensus Radar Matrix, Corroboration Dossier, and JPL DE421 Verification" src="assets/exhibit-06-synodix.gif" width="100%" />
 </a>
 
 <br />
 
 <a href="https://github.com/manvenpratap/TallyPitch">
-  <img alt="SPEC-07 TallyPitch — Grassroots Cricket Scoring PWA (Live Scoring Console, Tournaments and NRR, and Digital Scorecard)" src="assets/exhibit-07-tallypitch.gif" width="100%" />
+  <img alt="SPEC-07 TallyPitch — Matchday flow demo reel: Live Scoring Console, Tournaments & ICC NRR, Digital Scorecard, and Community Matchmaking" src="assets/exhibit-07-tallypitch.gif" width="100%" />
 </a>
 
 <br />
 
-<img alt="SPEC-08 The Tata Story — 159-Year Cash Flow Atlas (Live Orbiting 3D Capital Cosmos, Heritage Atlas, and House of Tata & Mistry Matrix — Private Build)" src="assets/exhibit-08-tata-story.gif" width="100%" />
+<img alt="SPEC-08 The Tata Story — Choreographed demo reel (Private Build): Heritage Atlas, live orbiting 3D Capital Cosmos, House of Tata & Mistry Matrix, TCS Cash Pump, and 25-Yr Capital Engine" src="assets/exhibit-08-tata-story.gif" width="100%" />
 
 ---
 
