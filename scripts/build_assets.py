@@ -113,11 +113,11 @@ def build_hero(mode: str) -> str:
             f'x2="{rcx+r2*math.cos(rad):.1f}" y2="{rcy+r2*math.sin(rad):.1f}" '
             f'stroke="{p["accent"] if deg % 90 == 0 else p["rule_hi"]}" stroke-width="1"/>'
         )
-    # 3 onsite delivery blips + HQ
-    blips = [(rcx + 18, rcy + 26, "BLR"), (rcx - 56, rcy - 34, "BRN"), (rcx - 22, rcy - 16, "JRS"), (rcx + 54, rcy + 14, "YGN")]
+    # 3 onsite delivery blips + Gurugram HQ (28.4595° N, 77.0266° E)
+    blips = [(rcx + 18, rcy - 12, "GGN"), (rcx - 58, rcy - 38, "BRN"), (rcx - 24, rcy - 18, "JRS"), (rcx + 52, rcy + 16, "YGN")]
     blip_svg = []
     for bx, by, lbl in blips:
-        col = p["accent"] if lbl == "BLR" else p["fg"]
+        col = p["accent"] if lbl == "GGN" else p["fg"]
         blip_svg.append(f'<rect x="{bx-2.5}" y="{by-2.5}" width="5" height="5" fill="{col}"/>')
         blip_svg.append(f'<text x="{bx+7}" y="{by+3.5}" font-family="{MONO_SVG}" font-size="10" font-weight="700" fill="{p["muted"]}" letter-spacing="0.06em">{lbl}</text>')
 
@@ -169,7 +169,7 @@ def build_hero(mode: str) -> str:
   <rect x="0" y="0" width="12" height="42" fill="{p['accent']}"/>
   <text x="26" y="25" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.14em">[ DOSSIER // MANVENPRATAP ]</text>
   <text x="310" y="25" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.1em">CLASS: PUBLIC ENGINEERING ARCHIVE</text>
-  <text class="tnum" x="650" y="25" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.1em">12.9716° N · 77.5946° E · IST</text>
+  <text class="tnum" x="650" y="25" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.1em">28.4595° N · 77.0266° E · IST</text>
   <rect class="pulse" x="980" y="17" width="8" height="8" fill="{p['green']}"/>
   <text x="996" y="25" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['fg']}" letter-spacing="0.12em">SYS ONLINE</text>
   <text class="tnum" x="1108" y="25" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.1em">REV 27.1</text>
@@ -303,11 +303,11 @@ def build_ops_map(mode: str) -> str:
     sites = [
         (160, 108, "BERNE, CH", "46.9480° N · 7.4474° E", "ONSITE DELIVERY // EUROPE"),
         (450, 108, "JERUSALEM, IL", "31.7683° N · 35.2137° E", "ONSITE DELIVERY // EMEA"),
-        (740, 108, "BENGALURU, IN", "12.9716° N · 77.5946° E", "HQ // TCS BaNCS SECURITIES"),
+        (740, 108, "GURUGRAM, IN", "28.4595° N · 77.0266° E", "HQ // TCS BaNCS SECURITIES"),
         (1030, 108, "YANGON, MM", "16.8409° N · 96.1735° E", "ONSITE DELIVERY // APAC"),
     ]
     arcs = []
-    # Great-circle schematic arcs anchored from Bengaluru HQ
+    # Great-circle schematic arcs anchored from Gurugram HQ
     arcs.append(f'<path d="M740,108 Q450,30 160,108" fill="none" stroke="{p["accent"]}" stroke-width="1.2" stroke-dasharray="5 5"/>')
     arcs.append(f'<path d="M740,108 Q595,54 450,108" fill="none" stroke="{p["rule_hi"]}" stroke-width="1.2" stroke-dasharray="4 4"/>')
     arcs.append(f'<path d="M740,108 Q885,54 1030,108" fill="none" stroke="{p["rule_hi"]}" stroke-width="1.2" stroke-dasharray="4 4"/>')
