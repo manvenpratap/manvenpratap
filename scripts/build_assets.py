@@ -328,6 +328,24 @@ def draw_hazard_stripe(draw: ImageDraw.ImageDraw, x0: int, y0: int, x1: int, y1:
     draw._image.paste(tmp, (x0, y0))
 
 
+def anonymize_vaultra_margin_matrix(img: Image.Image) -> Image.Image:
+    """Replace real family member names in Vault Margin Matrix with generic demo labels."""
+    out = img.copy().convert("RGB")
+    d = ImageDraw.Draw(out)
+    font = load_font(FONT_SANS_BOLD, 12, index=0)
+    rows = [
+        (231, (25, 34, 54), "Vault A"),
+        (257, (25, 34, 54), "Vault B"),
+        (284, (25, 34, 54), "Vault C"),
+        (310, (25, 35, 55), "Vault D"),
+    ]
+    for cy, bg, label in rows:
+        # Paint cleanly over name glyphs only (preserve colored dot <=309 and bars >=385)
+        d.rectangle([311, cy - 10, 383, cy + 10], fill=bg)
+        d.text((316, cy - 7), label, font=font, fill=(222, 229, 240))
+    return out
+
+
 def make_exhibit_plate(
     out_path: Path,
     spec_id: str,
@@ -403,6 +421,8 @@ def make_exhibit_plate(
         for idx, sp in enumerate(image_specs):
             cx = start_x + idx * (card_w + gap)
             src = Image.open(sp["path"]).convert("RGB")
+            if sp.get("transform") == "vaultra_anon":
+                src = anonymize_vaultra_margin_matrix(src)
             if "crop" in sp:
                 l, t, r, b = sp["crop"]
                 sw, sh = src.size
@@ -450,6 +470,8 @@ def make_exhibit_plate(
             bar_h = 24 if sp.get("tag") else 0
             img_h = ph - bar_h
             src = Image.open(sp["path"]).convert("RGB")
+            if sp.get("transform") == "vaultra_anon":
+                src = anonymize_vaultra_margin_matrix(src)
             if "crop" in sp:
                 l, t, r, b = sp["crop"]
                 sw, sh = src.size
@@ -474,6 +496,8 @@ def make_exhibit_plate(
         for idx, (px, pw) in enumerate(((vx0, left_w), (vx0 + left_w + gap, right_w))):
             sp = image_specs[idx]
             src = Image.open(sp["path"]).convert("RGB")
+            if sp.get("transform") == "vaultra_anon":
+                src = anonymize_vaultra_margin_matrix(src)
             if "crop" in sp:
                 l, t, r, b = sp["crop"]
                 sw, sh = src.size
@@ -541,12 +565,12 @@ def main() -> None:
         status_label="PUBLIC · FINTECH",
         title="Vaultra: Trading & Tax Desk",
         stack="TYPESCRIPT · PYTHON · FASTAPI · NEXT.JS · WEBSOCKETS",
-        metrics="921 COMMITS · ZERODHA + UPSTOX",
-        caption="Multi-broker margin matrix, 12-algo dial, stat-arb pair basket, and live holdings signals",
+        metrics="921 COMMITS · ZERODHA + UPSTOX · LINEAR THEME",
+        caption="Multi-broker margin matrix, 12-algo dial, stat-arb pair basket, and wealth overview",
         image_specs=[
-            {"path": MT / "yield_hub_spectrum_dusk.png", "tag": "MARGIN, ALGOS & TAX", "fit": "contain", "bg": (16, 19, 35)},
+            {"path": MT / "yield_hub_spectrum_dusk.png", "tag": "MARGIN, ALGOS & TAX", "transform": "vaultra_anon", "fit": "contain", "bg": (16, 19, 35)},
             {"path": MT / "pair_modal_desktop_dusk.png", "tag": "STAT-ARB PAIR BASKET", "fit": "contain", "bg": (21, 24, 45)},
-            {"path": MT / "equity_popover_compact_zen.png", "tag": "HOLDINGS & AI SIGNALS", "crop": (0.14, 0.05, 1.0, 0.96), "fx": 0.50, "fy": 0.35},
+            {"path": MT / "p1_spectrum_dusk.png", "tag": "WEALTH & OPPORTUNITY HUB", "crop": (0.185, 0.145, 1.0, 0.99), "fit": "contain", "bg": (16, 19, 35)},
         ],
         size=(1600, 748),
     )

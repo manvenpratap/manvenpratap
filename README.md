@@ -32,7 +32,7 @@ I build production tools that handle money, data, and scale. AI makes me faster;
 <br />
 
 <a href="https://github.com/manvenpratap/Vaultra">
-  <img alt="SPEC-02 Vaultra — Multi-Broker Trading & Indian Tax Desk (Margin Matrix, Stat-Arb Pair Basket, and Holdings Signals)" src="assets/exhibit-02-vaultra.png" width="100%" />
+  <img alt="SPEC-02 Vaultra — Multi-Broker Trading & Indian Tax Desk (Margin Matrix, Stat-Arb Pair Basket, and Wealth & Opportunity Hub — Linear Theme)" src="assets/exhibit-02-vaultra.png" width="100%" />
 </a>
 
 <br />
