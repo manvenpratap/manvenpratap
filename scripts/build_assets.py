@@ -602,10 +602,9 @@ def main() -> None:
         title="Vaultra — Trading & Tax Desk",
         stack="TYPESCRIPT · PYTHON · FASTAPI · NEXT.JS · WS",
         metrics="921 COMMITS  |  ZERODHA + UPSTOX",
-        caption="Stat-arb pair basket + Indian ITR 112A/111A, AIS/26AS & F&O audit",
+        caption="Multi-broker margin matrix, 12-algo dial, Markov regime graph & 112A tax hub",
         image_specs=[
-            # Matched ambient navy backdrop so zero jarring black sidebars appear around the modal
-            {"path": Path("/Volumes/Study/Projects/MultiTrader/tests/screenshots/pair_modal_desktop_dusk.png"), "fit": "contain", "bg": (21, 24, 45)},
+            {"path": Path("/Volumes/Study/Projects/MultiTrader/tests/screenshots/yield_hub_spectrum_dusk.png"), "fit": "contain", "bg": (16, 19, 35)},
         ],
         size=(1100, 740),
     )
@@ -633,9 +632,9 @@ def main() -> None:
         title="ProjectPulse — PM Workstation",
         stack="VANILLA JS / REACT 19 · SHEETJS · INDEXEDDB",
         metrics="606+226 COMMITS  |  1★  |  OFFLINE",
-        caption="Critical-path Gantt scheduler, RAID register & bi-directional Excel sync",
+        caption="Executive steering cockpit, PHI/SPI/CPI gauges, Gantt & Excel sync",
         image_specs=[
-            {"path": M / "09_projectpulse/02_gantt_scheduler.png", "fit": "contain", "bg": (5, 5, 5)},
+            {"path": M / "09_projectpulse/01_overview_dashboard.png", "fit": "contain", "bg": (5, 5, 5)},
         ],
         size=(1100, 740),
     )
@@ -647,9 +646,9 @@ def main() -> None:
         title="LogLens — Browser Log Analyzer",
         stack="HTML5 · WEB WORKERS · STREAMS API",
         metrics="296 COMMITS  |  ZERO UPLOAD",
-        caption="Client-side trace waterfalls, execution call trees & regex workbench",
+        caption="Split trace waterfall + execution call tree with SLA breach detection",
         image_specs=[
-            {"path": M / "08_loglens/03_gantt_timeline.png", "fit": "contain", "bg": (3, 6, 9)},
+            {"path": M / "08_loglens/04_split_view.png", "fit": "contain", "bg": (3, 6, 9)},
         ],
         size=(1100, 740),
     )
@@ -662,9 +661,9 @@ def main() -> None:
         title="Synodix — Astrometric Observatory",
         stack="PYTHON · FASTAPI · REACT 19 · JPL DE421",
         metrics="154 COMMITS  |  9 TRADITIONS",
-        caption="Swiss Ephemeris 2.10 + NASA JPL DE421 cross-validated consensus matrix",
+        caption="Dual-engine SwissEph + JPL DE421 Kundali & 9-civilization deck",
         image_specs=[
-            {"path": M / "05_synodix/05_harmonic_aspect_radars.png", "fit": "contain", "bg": (18, 16, 14)},
+            {"path": M / "05_synodix/02_traditions_matrix_9_systems.png", "fit": "contain", "bg": (18, 16, 14)},
         ],
         size=(1100, 740),
     )
@@ -676,10 +675,9 @@ def main() -> None:
         title="TallyPitch — Match Scoring PWA",
         stack="HTML · TYPESCRIPT · DLS · OBS OVERLAYS",
         metrics="89 COMMITS  |  0MS ROLLBACK",
-        caption="Ad-free grassroots scoring, 3-decimal ICC NRR & live broadcast strips",
+        caption="Ad-free live scoring console, DLS, win predictor & OBS stream strips",
         image_specs=[
-            # Full-width frame matched to screenshot navy edge so zero pillarbox bars show
-            {"path": M / "03_tallypitch/05_tournament_standings_nrr.png", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+            {"path": M / "03_tallypitch/01_ball_by_ball_scoring_console.png", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
         ],
         size=(1100, 740),
     )
@@ -692,11 +690,12 @@ def main() -> None:
         title="The Tata Story — 159-Year Cash Flow Atlas (1868–2026)",
         stack="THREE.JS  ·  WEBGL  ·  GLSL SHADERS  ·  CAPITAL-FLOW TOPOLOGY  ·  ARCHIFY",
         metrics="PRIVATE REPO  |  32 ENTITIES  |  18 MODULES",
-        caption="Institutional research terminal modeling FY26 dividends, HoldCo leverage & philanthropic trusts ownership",
+        caption="Interactive 1868–2026 historical atlas & sovereign research terminal modeling 66% trusts ownership & TCS cash pump",
         image_specs=[
-            {"path": M / "04_the_tata_story/01_hero_institutional_terminal.png", "fit": "contain", "bg": (11, 15, 23)},
+            # Dual-crop or clean full-width Odyssey hero stopping cleanly beneath the 5-card KPI row
+            {"path": Path("/Volumes/Study/Projects/TheTataStory/.impeccable/review/redesign_odyssey_hero_dark.png"), "crop": (0.0, 0.0, 1.0, 0.89), "fit": "contain", "bg": (3, 7, 15)},
         ],
-        size=(1600, 990),
+        size=(1600, 960),
         is_private=True,
     )
 
