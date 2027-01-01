@@ -32,11 +32,13 @@ THEMES = {
         "panel": "#111111",
         "panel2": "#151515",
         "fg": "#EAEAEA",
-        "muted": "#8C8C8C",
-        "dim": "#4B4B4B",
-        "rule": "#262626",
-        "rule_hi": "#404040",
-        "accent": "#FF2A2A",
+        "muted": "#9A9A9A",
+        "dim": "#8C8C8C",        # WCAG AA 5.62:1 on #111111 (was #4B4B4B = 2.16:1)
+        "rule": "#2A2A2A",
+        "rule_hi": "#484848",
+        "accent": "#FF2A2A",     # Decorative lines, dots, large display
+        "accent_text": "#FF5252", # Small accent text >= 5.5:1 on #111111
+        "badge_bg": "#C81414",   # White text on badge = 5.63:1 WCAG AA
         "green": "#4AF626",
     },
     "light": {
@@ -44,12 +46,14 @@ THEMES = {
         "panel": "#EAE8E3",
         "panel2": "#EFECE6",
         "fg": "#0B0B0B",
-        "muted": "#52524D",
-        "dim": "#8E8E88",
+        "muted": "#4B4B46",
+        "dim": "#5A5A54",        # WCAG AA 5.4:1 on #EAE8E3 (was #8E8E88 = 2.69:1)
         "rule": "#C8C8C0",
-        "rule_hi": "#9B9B92",
-        "accent": "#E61919",
-        "green": "#128020",
+        "rule_hi": "#96968D",
+        "accent": "#C81414",     # WCAG AA 5.05:1 on #EAE8E3, 5.6:1 on #F4F4F0
+        "accent_text": "#B81010", # WCAG AA >= 5.7:1 on #EAE8E3
+        "badge_bg": "#C81414",   # White text on badge = 5.63:1 WCAG AA
+        "green": "#127A1E",
     },
 }
 
@@ -115,7 +119,7 @@ def build_hero(mode: str) -> str:
     for bx, by, lbl in blips:
         col = p["accent"] if lbl == "BLR" else p["fg"]
         blip_svg.append(f'<rect x="{bx-2.5}" y="{by-2.5}" width="5" height="5" fill="{col}"/>')
-        blip_svg.append(f'<text x="{bx+6}" y="{by+3}" font-family="{MONO_SVG}" font-size="8.5" fill="{p["muted"]}" letter-spacing="0.08em">{lbl}</text>')
+        blip_svg.append(f'<text x="{bx+7}" y="{by+3.5}" font-family="{MONO_SVG}" font-size="10" font-weight="700" fill="{p["muted"]}" letter-spacing="0.06em">{lbl}</text>')
 
     # Oscilloscope waveform inside bottom-left strip
     pts = []
@@ -130,54 +134,60 @@ def build_hero(mode: str) -> str:
     if mode == "dark":
         scan_def = (
             '<pattern id="crt-hero" width="4" height="4" patternUnits="userSpaceOnUse">'
-            '<rect y="0" width="4" height="2" fill="#000000" fill-opacity="0.14"/>'
+            '<rect y="0" width="4" height="1" fill="#000000" fill-opacity="0.22"/>'
             '</pattern>'
         )
+        # Render subtle scanlines behind foreground display type so letters remain razor-sharp
         scan_rect = f'<rect width="{w}" height="{h}" fill="url(#crt-hero)" pointer-events="none"/>'
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Manvendra Pratap Singh — Tactical Engineering Terminal">
   <defs>
     {scan_def}
     <style>
+      .tnum {{ font-variant-numeric: tabular-nums; }}
       .sweep {{ transform-origin: {rcx}px {rcy}px; animation: spin 7s linear infinite; }}
       .blink {{ animation: blink 1.8s steps(2, start) infinite; }}
       .pulse {{ animation: pulse 2.4s ease-in-out infinite; }}
       @keyframes spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
       @keyframes blink {{ 0%,49% {{ opacity: 1; }} 50%,100% {{ opacity: 0.15; }} }}
       @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .sweep, .blink, .pulse {{ animation: none !important; opacity: 1 !important; }}
+      }}
     </style>
   </defs>
 
   <!-- Base substrate -->
   <rect width="{w}" height="{h}" fill="{p['bg']}"/>
   {''.join(grid)}
+  {scan_rect}
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" fill="none" stroke="{p['rule_hi']}" stroke-width="1"/>
 
   <!-- Top Classification Bar -->
   <rect x="0" y="0" width="{w}" height="42" fill="{p['panel']}"/>
   <line x1="0" y1="42" x2="{w}" y2="42" stroke="{p['rule_hi']}" stroke-width="1"/>
   <rect x="0" y="0" width="12" height="42" fill="{p['accent']}"/>
-  <text x="26" y="25" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['fg']}" letter-spacing="0.16em">[ DOSSIER // MANVENPRATAP ]</text>
-  <text x="302" y="25" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.12em">CLASS: PUBLIC ENGINEERING ARCHIVE</text>
-  <text x="640" y="25" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.12em">12.9716° N · 77.5946° E · IST</text>
-  <rect class="pulse" x="982" y="17" width="8" height="8" fill="{p['green']}"/>
-  <text x="998" y="25" font-family="{MONO_SVG}" font-size="10" font-weight="700" fill="{p['fg']}" letter-spacing="0.14em">SYS ONLINE</text>
-  <text x="1110" y="25" font-family="{MONO_SVG}" font-size="10" fill="{p['accent']}" letter-spacing="0.12em">REV 27.1</text>
+  <text x="26" y="25" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.14em">[ DOSSIER // MANVENPRATAP ]</text>
+  <text x="310" y="25" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.1em">CLASS: PUBLIC ENGINEERING ARCHIVE</text>
+  <text class="tnum" x="650" y="25" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.1em">12.9716° N · 77.5946° E · IST</text>
+  <rect class="pulse" x="980" y="17" width="8" height="8" fill="{p['green']}"/>
+  <text x="996" y="25" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['fg']}" letter-spacing="0.12em">SYS ONLINE</text>
+  <text class="tnum" x="1108" y="25" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.1em">REV 27.1</text>
 
   <!-- Left Accent Bar + Macro Wordmark -->
   <rect x="28" y="72" width="46" height="4" fill="{p['accent']}"/>
-  <text x="86" y="78" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.16em">SYSTEMS ARCHITECT  ·  14YRS SECURITIES &amp; FINTECH  ·  AI-ACCELERATED BUILDER</text>
+  <text x="86" y="78" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.13em">SYSTEMS ARCHITECT  ·  14YRS SECURITIES &amp; FINTECH  ·  AI-ACCELERATED BUILDER</text>
 
-  <text x="26" y="156" font-family="{SANS_SVG}" font-weight="900" font-size="78" fill="{p['fg']}" letter-spacing="-0.045em">MANVENDRA</text>
-  <text x="26" y="226" font-family="{SANS_SVG}" font-weight="900" font-size="78" fill="{p['fg']}" letter-spacing="-0.045em">PRATAP SINGH<tspan fill="{p['accent']}">_</tspan></text>
+  <text x="26" y="156" font-family="{SANS_SVG}" font-weight="900" font-size="78" fill="{p['fg']}" letter-spacing="-0.04em">MANVENDRA</text>
+  <text x="26" y="226" font-family="{SANS_SVG}" font-weight="900" font-size="78" fill="{p['fg']}" letter-spacing="-0.04em">PRATAP SINGH<tspan fill="{p['accent']}">_</tspan></text>
 
   <!-- Tactical Subline -->
-  <text x="28" y="260" font-family="{MONO_SVG}" font-size="12" fill="{p['fg']}" letter-spacing="0.09em">&gt;&gt;&gt; PRODUCTION SYSTEMS THAT HANDLE MONEY, DATA &amp; SCALE — NOT DEMO APPS<tspan class="blink" fill="{p['accent']}"> █</tspan></text>
+  <text x="28" y="260" font-family="{MONO_SVG}" font-size="12" fill="{p['fg']}" letter-spacing="0.08em">&gt;&gt;&gt; PRODUCTION SYSTEMS THAT HANDLE MONEY, DATA &amp; SCALE — NOT DEMO APPS<tspan class="blink" fill="{p['accent']}"> █</tspan></text>
 
   <!-- Oscilloscope Signal -->
   <line x1="28" y1="295" x2="448" y2="295" stroke="{p['rule_hi']}" stroke-width="1"/>
   <path d="{wave_path}" fill="none" stroke="{p['accent']}" stroke-width="1.6"/>
-  <text x="462" y="299" font-family="{MONO_SVG}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.1em">HEARTBEAT // 2,862 CONTRIBS · 365D</text>
+  <text x="462" y="299" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.08em">SIGNAL // DAILY GRAPHQL SYNC · 365D</text>
 
   <!-- Barcode stamp -->
   {barcode_svg("manvenpratap-2027-dossier", 718, 281, 24, p['fg'], 165)}
@@ -191,21 +201,20 @@ def build_hero(mode: str) -> str:
   </g>
   <circle cx="{rcx}" cy="{rcy}" r="3" fill="{p['accent']}"/>
   {''.join(blip_svg)}
-  <text x="932" y="316" font-family="{MONO_SVG}" font-size="9" fill="{p['muted']}" letter-spacing="0.1em">OPS THEATER: CH / IL / MM / IN</text>
+  <text x="920" y="316" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.08em">OPS THEATER: CH / IL / MM / IN</text>
 
   <!-- Bottom Rail -->
   <line x1="0" y1="326" x2="{w}" y2="326" stroke="{p['rule_hi']}" stroke-width="1"/>
   <rect x="0" y="326" width="{w}" height="34" fill="{p['panel']}"/>
-  <text x="28" y="347" font-family="{MONO_SVG}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.12em">TRACK 01: JAVA AST &amp; INTELLIGENCE</text>
-  <text x="348" y="347" font-family="{MONO_SVG}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.12em">TRACK 02: MULTI-BROKER FINTECH</text>
-  <text x="652" y="347" font-family="{MONO_SVG}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.12em">TRACK 03: REAL-TIME SAAS &amp; TELEMETRY</text>
-  <text x="984" y="347" font-family="{MONO_SVG}" font-size="9.5" fill="{p['accent']}" letter-spacing="0.12em">[ 09+ SHIPPED ]</text>
+  <text x="28" y="347" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.09em">TRACK 01: JAVA AST &amp; INTELLIGENCE</text>
+  <text x="342" y="347" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.09em">TRACK 02: MULTI-BROKER FINTECH</text>
+  <text x="642" y="347" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.09em">TRACK 03: REAL-TIME SAAS &amp; TELEMETRY</text>
+  <text x="954" y="347" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.09em">[ 10 PUBLIC · 2 PRIVATE ]</text>
 
   {cross(896, 42, p['accent'])}
   {cross(896, 326, p['accent'])}
   {cross(12, 326, p['rule_hi'])}
   {cross(w - 12, 326, p['rule_hi'])}
-  {scan_rect}
 </svg>
 '''
 
@@ -231,16 +240,16 @@ def build_protocol(mode: str) -> str:
     for i, (num, title, owner, detail) in enumerate(stages):
         x = x0 + i * (bw + gap)
         is_ai = num == "03"
-        head_bg = p["accent"] if is_ai else p["fg"]
+        head_bg = p["badge_bg"] if is_ai else p["fg"]
         head_fg = "#FFFFFF" if is_ai else p["bg"]
         nodes.append(
             f'<rect x="{x}" y="68" width="{bw}" height="108" fill="{p["panel"]}" stroke="{p["accent"] if is_ai else p["rule_hi"]}" stroke-width="1"/>'
-            f'<rect x="{x}" y="68" width="{bw}" height="24" fill="{head_bg}"/>'
-            f'<text x="{x+10}" y="84" font-family="{MONO_SVG}" font-size="10" font-weight="700" fill="{head_fg}" letter-spacing="0.12em">{num} // {title}</text>'
-            f'<text x="{x+10}" y="114" font-family="{MONO_SVG}" font-size="9" font-weight="700" fill="{p["accent"] if is_ai else p["fg"]}" letter-spacing="0.08em">{owner}</text>'
+            f'<rect x="{x}" y="68" width="{bw}" height="26" fill="{head_bg}"/>'
+            f'<text x="{x+10}" y="85" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{head_fg}" letter-spacing="0.1em">{num} // {title}</text>'
+            f'<text x="{x+10}" y="114" font-family="{MONO_SVG}" font-size="10" font-weight="700" fill="{p["accent_text"] if is_ai else p["fg"]}" letter-spacing="0.06em">{owner}</text>'
             f'<line x1="{x+10}" y1="124" x2="{x+bw-10}" y2="124" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<text x="{x+10}" y="144" font-family="{MONO_SVG}" font-size="9.5" fill="{p["muted"]}" letter-spacing="0.03em">{detail}</text>'
-            f'<text x="{x+10}" y="164" font-family="{MONO_SVG}" font-size="8.5" fill="{p["dim"]}" letter-spacing="0.08em">GATE: {"SPEED" if is_ai else "AUTHORITY"}</text>'
+            f'<text x="{x+10}" y="144" font-family="{MONO_SVG}" font-size="10" fill="{p["muted"]}" letter-spacing="0.01em">{detail}</text>'
+            f'<text x="{x+10}" y="164" font-family="{MONO_SVG}" font-size="9.5" fill="{p["dim"]}" letter-spacing="0.06em">GATE: {"SPEED" if is_ai else "AUTHORITY"}</text>'
         )
         if i < 4:
             ax1, ax2 = x + bw, x + bw + gap
@@ -259,6 +268,9 @@ def build_protocol(mode: str) -> str:
         92% {{ opacity: 1; }}
         100% {{ transform: translateX(1136px); opacity: 0; }}
       }}
+      @media (prefers-reduced-motion: reduce) {{
+        .bus-pulse {{ animation: none !important; opacity: 0 !important; }}
+      }}
     </style>
   </defs>
   <rect width="{w}" height="{h}" fill="{p['bg']}"/>
@@ -266,8 +278,8 @@ def build_protocol(mode: str) -> str:
   <rect x="0" y="0" width="{w}" height="38" fill="{p['panel']}"/>
   <line x1="0" y1="38" x2="{w}" y2="38" stroke="{p['rule']}" stroke-width="1"/>
   <rect x="0" y="0" width="6" height="38" fill="{p['accent']}"/>
-  <text x="20" y="23" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['fg']}" letter-spacing="0.14em">PROTOCOL // EXECUTION PIPELINE: AI = ACCELERATOR  ·  HUMAN = ARCHITECT</text>
-  <text x="978" y="23" font-family="{MONO_SVG}" font-size="9.5" fill="{p['accent']}" letter-spacing="0.12em">UNIT / PRC-05</text>
+  <text x="20" y="23" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.12em">PROTOCOL // EXECUTION PIPELINE: AI = ACCELERATOR  ·  HUMAN = ARCHITECT</text>
+  <text x="984" y="23" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.1em">UNIT / PRC-05</text>
 
   <!-- Animated signal bus above cards -->
   <line x1="28" y1="53" x2="1172" y2="53" stroke="{p['rule']}" stroke-width="1" stroke-dasharray="3 4"/>
@@ -276,8 +288,8 @@ def build_protocol(mode: str) -> str:
   {''.join(nodes)}
 
   <line x1="0" y1="190" x2="{w}" y2="190" stroke="{p['rule']}" stroke-width="1"/>
-  <text x="28" y="206" font-family="{MONO_SVG}" font-size="9" fill="{p['muted']}" letter-spacing="0.1em">AI OWNS: SCAFFOLDING · BOILERPLATE · TEST GENERATION · ITERATION</text>
-  <text x="646" y="206" font-family="{MONO_SVG}" font-size="9" fill="{p['fg']}" letter-spacing="0.1em">HUMAN OWNS: ARCHITECTURE · DOMAIN RULES · MONEY CORRECTNESS · FINAL GATE</text>
+  <text x="28" y="207" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.06em">AI OWNS: SCAFFOLDING · BOILERPLATE · TEST GENERATION · ITERATION</text>
+  <text x="614" y="207" font-family="{MONO_SVG}" font-size="10" fill="{p['fg']}" letter-spacing="0.06em">HUMAN OWNS: ARCHITECTURE · DOMAIN RULES · MONEY CORRECTNESS · FINAL GATE</text>
 </svg>
 '''
 
@@ -308,9 +320,9 @@ def build_ops_map(mode: str) -> str:
         markers.append(
             f'{ring}'
             f'<rect x="{sx-4}" y="{sy-4}" width="8" height="8" fill="{c}"/>'
-            f'<text x="{sx}" y="{sy+24}" text-anchor="middle" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p["fg"]}" letter-spacing="0.1em">{city}</text>'
-            f'<text x="{sx}" y="{sy+39}" text-anchor="middle" font-family="{MONO_SVG}" font-size="8.5" fill="{p["muted"]}" letter-spacing="0.06em">{coord}</text>'
-            f'<text x="{sx}" y="{sy+54}" text-anchor="middle" font-family="{MONO_SVG}" font-size="8.5" fill="{p["accent"] if is_hq else p["dim"]}" letter-spacing="0.08em">{role}</text>'
+            f'<text x="{sx}" y="{sy+26}" text-anchor="middle" font-family="{MONO_SVG}" font-size="12" font-weight="700" fill="{p["fg"]}" letter-spacing="0.1em">{city}</text>'
+            f'<text x="{sx}" y="{sy+43}" text-anchor="middle" font-family="{MONO_SVG}" font-size="10" fill="{p["muted"]}" letter-spacing="0.04em" font-variant-numeric="tabular-nums">{coord}</text>'
+            f'<text x="{sx}" y="{sy+60}" text-anchor="middle" font-family="{MONO_SVG}" font-size="10" font-weight="{"700" if is_hq else "400"}" fill="{p["accent_text"] if is_hq else p["dim"]}" letter-spacing="0.07em">{role}</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Global Onsite Delivery Theater">
@@ -318,6 +330,9 @@ def build_ops_map(mode: str) -> str:
     <style>
       .ping {{ animation: ping 2.4s ease-out infinite; transform-origin: 740px 108px; }}
       @keyframes ping {{ 0% {{ opacity: 0.9; transform: scale(0.8); }} 100% {{ opacity: 0; transform: scale(2.0); }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .ping {{ animation: none !important; opacity: 0.7 !important; }}
+      }}
     </style>
   </defs>
   <rect width="{w}" height="{h}" fill="{p['bg']}"/>
@@ -325,8 +340,8 @@ def build_ops_map(mode: str) -> str:
   <rect x="0" y="0" width="{w}" height="34" fill="{p['panel']}"/>
   <line x1="0" y1="34" x2="{w}" y2="34" stroke="{p['rule']}" stroke-width="1"/>
   <rect x="0" y="0" width="6" height="34" fill="{p['accent']}"/>
-  <text x="20" y="21" font-family="{MONO_SVG}" font-size="10" font-weight="700" fill="{p['fg']}" letter-spacing="0.14em">GLOBAL DELIVERY THEATER // 14+ YRS TCS BaNCS SECURITIES PROCESSING</text>
-  <text x="955" y="21" font-family="{MONO_SVG}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.1em">SIT BE 2012 · CGPA 9.03</text>
+  <text x="20" y="21" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.12em">GLOBAL DELIVERY THEATER // 14+ YRS TCS BaNCS SECURITIES PROCESSING</text>
+  <text x="958" y="21" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.08em">SIT BE 2012 · CGPA 9.03</text>
 
   <line x1="28" y1="108" x2="1172" y2="108" stroke="{p['rule']}" stroke-width="1"/>
   {''.join(arcs)}
@@ -347,11 +362,11 @@ def build_dispatch(mode: str) -> str:
   <rect width="{w}" height="{h}" fill="{p['panel']}"/>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" fill="none" stroke="{p['rule_hi']}" stroke-width="1"/>
   <rect x="0" y="0" width="{w}" height="6" fill="{p['accent']}"/>
-  <text x="28" y="42" font-family="{MONO_SVG}" font-size="10" fill="{p['accent']}" letter-spacing="0.14em">[ ENGAGEMENT TIERS // IST HOURS · INDIA &amp; GLOBAL ]</text>
-  <text x="28" y="70" font-family="{MONO_SVG}" font-size="12" font-weight="700" fill="{p['fg']}" letter-spacing="0.06em">AUDIT 3–5D: $800–$1,500   ·   SPRINT 1–2W: $1,500–$3,000   ·   MVP 4–6W: $6,000–$12,000   ·   HOURLY: $60–$90</text>
-  <text x="28" y="96" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.08em">OPEN TO SENIOR FULL-TIME ROLES (BA / DEV LEAD — SECURITIES, FINTECH, JAVA) &amp; FREELANCE FROM JULY 2027 (90D NOTICE · FLEXIBLE FOR RIGHT ROLE)</text>
+  <text x="28" y="42" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.12em">[ ENGAGEMENT TIERS // IST HOURS · INDIA &amp; GLOBAL ]</text>
+  <text x="28" y="70" font-family="{MONO_SVG}" font-size="12.5" font-weight="700" fill="{p['fg']}" letter-spacing="0.05em" font-variant-numeric="tabular-nums">AUDIT 3–5D: $800–$1,500   ·   SPRINT 1–2W: $1,500–$3,000   ·   MVP 4–6W: $6,000–$12,000   ·   HOURLY: $60–$90</text>
+  <text x="28" y="96" font-family="{MONO_SVG}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.06em">OPEN TO SENIOR FULL-TIME ROLES (BA / DEV LEAD — SECURITIES, FINTECH, JAVA) &amp; FREELANCE FROM JULY 2027 (90D NOTICE · FLEXIBLE)</text>
   <line x1="28" y1="112" x2="1172" y2="112" stroke="{p['rule']}" stroke-width="1"/>
-  <text x="28" y="132" font-family="{MONO_SVG}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.14em">// END OF DOSSIER  ·  GITHUB.COM/MANVENPRATAP  ·  LINKEDIN.COM/IN/MANVENPRATAPSINGH</text>
+  <text x="28" y="133" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}" letter-spacing="0.1em">// END OF DOSSIER  ·  GITHUB.COM/MANVENPRATAP  ·  LINKEDIN.COM/IN/MANVENPRATAPSINGH</text>
   {barcode_svg("end-of-dossier-mps-2027", 980, 118, 20, p['fg'], 190)}
 </svg>
 '''
@@ -449,6 +464,7 @@ def make_exhibit_plate(
     RULE = (42, 42, 42)
     RULE_HI = (72, 72, 72)
     RED = (255, 42, 42)
+    BADGE_RED = (200, 20, 20)  # White text = 5.63:1 WCAG AA
     GREEN = (74, 246, 38)
 
     canvas = Image.new("RGB", (W, H), BG)
@@ -466,10 +482,11 @@ def make_exhibit_plate(
     # Top chassis header
     draw.rectangle([0, 0, W, top_h], fill=PANEL)
     draw.line([(0, top_h), (W, top_h)], fill=RULE_HI, width=1)
-    # Hazard accent block
-    badge_w = 186 if is_private else 150
-    draw.rectangle([0, 0, badge_w, top_h], fill=RED)
-    draw.text((14, 17), f"[ {spec_id} ]", font=f_mono_md, fill=(255, 255, 255))
+    # Hazard accent block (generous padding so [ SPEC-08 ] never hugs right edge)
+    badge_w = 164
+    draw.rectangle([0, 0, badge_w, top_h], fill=BADGE_RED)
+    bw_txt = draw.textlength(f"[ {spec_id} ]", font=f_mono_md)
+    draw.text(((badge_w - bw_txt) // 2, 17), f"[ {spec_id} ]", font=f_mono_md, fill=(255, 255, 255))
 
     status_col = RED if is_private else GREEN
     draw.rectangle([badge_w + 18, 22, badge_w + 27, 31], fill=status_col)
@@ -493,10 +510,10 @@ def make_exhibit_plate(
             sw, sh = src.size
             src = src.crop((int(sw * l), int(sh * t), int(sw * r), int(sh * b)))
         if sp.get("fit") == "contain":
-            framed = contain_fit(src, vw, vh, bg=BG)
+            framed = contain_fit(src, vw, vh, bg=sp.get("bg", BG))
         else:
             framed = cover_crop(src, vw, vh, sp.get("fx", 0.5), sp.get("fy", 0.5))
-        framed = apply_crt_scanlines(framed, alpha=9)
+        framed = apply_crt_scanlines(framed, alpha=6)
         canvas.paste(framed, (vx0, vy0))
     else:
         # Split dual-pane exhibit (hero composite)
@@ -511,14 +528,17 @@ def make_exhibit_plate(
                 sw, sh = src.size
                 src = src.crop((int(sw * l), int(sh * t), int(sw * r), int(sh * b)))
             framed = cover_crop(src, pw, vh, sp.get("fx", 0.5), sp.get("fy", 0.5))
-            framed = apply_crt_scanlines(framed, alpha=9)
+            framed = apply_crt_scanlines(framed, alpha=6)
             canvas.paste(framed, (px, vy0))
             draw.rectangle([px - 1, vy0 - 1, px + pw + 1, vy1 + 1], outline=RULE_HI, width=1)
             if sp.get("tag"):
+                # Place view tag in bottom-left safe zone so top app navigation bar is unobstructed
                 tag = f" {sp['tag']} "
                 tag_w = int(draw.textlength(tag, font=f_mono_xs)) + 12
-                draw.rectangle([px + 10, vy0 + 10, px + 10 + tag_w, vy0 + 34], fill=(10, 10, 10), outline=RED if idx == 0 else RULE_HI)
-                draw.text((px + 16, vy0 + 14), tag, font=f_mono_xs, fill=FG)
+                ty1 = vy1 - 12
+                ty0 = ty1 - 24
+                draw.rectangle([px + 10, ty0, px + 10 + tag_w, ty1], fill=(10, 10, 10), outline=RED if idx == 0 else RULE_HI)
+                draw.text((px + 16, ty0 + 4), tag, font=f_mono_xs, fill=FG)
 
     # Dedicated diagonal hazard stripe BELOW viewport on private builds (zero content overlap!)
     if is_private:
@@ -556,7 +576,7 @@ def main() -> None:
         print(f"Wrote hero/protocol/ops-map/dispatch SVGs ({mode})")
 
     # 2. Custom 2x-sharp composited Exhibit Plates (real verified dark-mode captures)
-    M = Path("/Volumes/Study/LinkedIn/media")
+    M = Path("/Volumes/Study/Projects/LinkedIn/media")
 
     # HERO CENTERPIECE: CodeLens (dual-pane: 3D Software City + Cyber-Dark Call Hierarchy)
     make_exhibit_plate(
@@ -584,7 +604,8 @@ def main() -> None:
         metrics="921 COMMITS  |  ZERODHA + UPSTOX",
         caption="Stat-arb pair basket + Indian ITR 112A/111A, AIS/26AS & F&O audit",
         image_specs=[
-            {"path": Path("/Volumes/Study/Projects/MultiTrader/tests/screenshots/pair_modal_desktop_dusk.png"), "fit": "contain"},
+            # Matched ambient navy backdrop so zero jarring black sidebars appear around the modal
+            {"path": Path("/Volumes/Study/Projects/MultiTrader/tests/screenshots/pair_modal_desktop_dusk.png"), "fit": "contain", "bg": (21, 24, 45)},
         ],
         size=(1100, 740),
     )
@@ -596,10 +617,10 @@ def main() -> None:
         title="CricOS — Cricket Operating System",
         stack="TYPESCRIPT · FASTIFY · POSTGRES · SSE",
         metrics="183 COMMITS  |  42 MCC LAWS FSM",
-        caption="8-zone precision wagon wheel, live SSE scoring & double-entry ledger",
+        caption="3D Hawkeye wagon wheel, live SSE scoring & double-entry ledger",
         image_specs=[
-            # Crop out top-right persona toast cleanly while keeping dark cockpit + wagon wheel
-            {"path": Path("/Volumes/Study/Projects/CricOS/tests/screenshots/contrast_stadium_night.png"), "crop": (0.16, 0.14, 0.99, 0.99), "fx": 0.65, "fy": 0.60},
+            # Clean high-contrast 3D stadium trajectory view (crop left sidebar + bottom toast)
+            {"path": Path("/Volumes/Study/Projects/CricOS/tests/screenshots/3d_stadium_night.png"), "crop": (0.19, 0.08, 0.99, 0.80), "fit": "contain", "bg": (6, 10, 18)},
         ],
         size=(1100, 740),
     )
@@ -614,7 +635,7 @@ def main() -> None:
         metrics="606+226 COMMITS  |  1★  |  OFFLINE",
         caption="Critical-path Gantt scheduler, RAID register & bi-directional Excel sync",
         image_specs=[
-            {"path": M / "09_projectpulse/02_gantt_scheduler.png", "fit": "contain"},
+            {"path": M / "09_projectpulse/02_gantt_scheduler.png", "fit": "contain", "bg": (5, 5, 5)},
         ],
         size=(1100, 740),
     )
@@ -628,7 +649,7 @@ def main() -> None:
         metrics="296 COMMITS  |  ZERO UPLOAD",
         caption="Client-side trace waterfalls, execution call trees & regex workbench",
         image_specs=[
-            {"path": M / "08_loglens/03_gantt_timeline.png", "fit": "contain"},
+            {"path": M / "08_loglens/03_gantt_timeline.png", "fit": "contain", "bg": (3, 6, 9)},
         ],
         size=(1100, 740),
     )
@@ -643,7 +664,7 @@ def main() -> None:
         metrics="154 COMMITS  |  9 TRADITIONS",
         caption="Swiss Ephemeris 2.10 + NASA JPL DE421 cross-validated consensus matrix",
         image_specs=[
-            {"path": M / "05_synodix/05_harmonic_aspect_radars.png", "fit": "contain"},
+            {"path": M / "05_synodix/05_harmonic_aspect_radars.png", "fit": "contain", "bg": (18, 16, 14)},
         ],
         size=(1100, 740),
     )
@@ -657,7 +678,8 @@ def main() -> None:
         metrics="89 COMMITS  |  0MS ROLLBACK",
         caption="Ad-free grassroots scoring, 3-decimal ICC NRR & live broadcast strips",
         image_specs=[
-            {"path": M / "03_tallypitch/05_tournament_standings_nrr.png", "crop": (0.24, 0.0, 0.76, 1.0), "fit": "contain"},
+            # Full-width frame matched to screenshot navy edge so zero pillarbox bars show
+            {"path": M / "03_tallypitch/05_tournament_standings_nrr.png", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
         ],
         size=(1100, 740),
     )
@@ -672,7 +694,7 @@ def main() -> None:
         metrics="PRIVATE REPO  |  32 ENTITIES  |  18 MODULES",
         caption="Institutional research terminal modeling FY26 dividends, HoldCo leverage & philanthropic trusts ownership",
         image_specs=[
-            {"path": M / "04_the_tata_story/01_hero_institutional_terminal.png", "fit": "contain"},
+            {"path": M / "04_the_tata_story/01_hero_institutional_terminal.png", "fit": "contain", "bg": (11, 15, 23)},
         ],
         size=(1600, 990),
         is_private=True,

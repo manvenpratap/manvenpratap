@@ -26,7 +26,7 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 
 ---
 
-### `/// [ EXHIBIT GALLERY ] — LIVE PRODUCTION SPECIMENS`
+### /// [ EXHIBIT GALLERY ] — LIVE PRODUCTION SPECIMENS
 
 <a href="https://github.com/manvenpratap/codelens">
   <img alt="SPEC-01 CodeLens — Offline AST Intelligence (3D Software City + Call Hierarchy)" src="assets/exhibit-01-codelens.png" width="100%" />
@@ -75,7 +75,7 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 
 ---
 
-### `/// [ PROTOCOL // PRC-05 ] — HOW I BUILD WITH AI`
+### /// [ PROTOCOL // PRC-05 ] — HOW I BUILD WITH AI
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/protocol-dark.svg" />
@@ -85,7 +85,7 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 
 ---
 
-### `/// [ REPOSITORY REGISTRY ] — COMPLETE INDEX`
+### /// [ REPOSITORY REGISTRY ] — COMPLETE INDEX
 
 | ID | UNIT | ACCESS | PRIMARY STACK | COMMITS | CORE CAPABILITY |
 | :--- | :--- | :---: | :--- | :---: | :--- |
@@ -104,7 +104,7 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 
 ---
 
-### `/// [ GLOBAL DELIVERY THEATER ]`
+### /// [ GLOBAL DELIVERY THEATER ]
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ops-map-dark.svg" />
@@ -114,7 +114,7 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 
 ---
 
-### `/// [ ENGAGEMENT & DISPATCH ]`
+### /// [ ENGAGEMENT & DISPATCH ]
 
 | TRACK | DURATION | FIXED FEE | DELIVERABLE |
 | :--- | :---: | :--- | :--- |
@@ -123,7 +123,8 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 | **03 // MVP SPRINT** | `4–6 WEEKS` | `$6,000–$12,000` · `₹5L–₹10L` | Working app, weekly demos, deployed & documented |
 | **04 // ADVISORY / HOURLY** | `FLEXIBLE` | `$60–$90 / HR` | Securities processing, Java modernization, AI-assisted delivery |
 
-> **CONTACT**: [`github.com/manvenpratap`](https://github.com/manvenpratap) &nbsp;·&nbsp; [`linkedin.com/in/manvenpratapsingh`](https://www.linkedin.com/in/manvenpratapsingh/) &nbsp;·&nbsp; **Best first step**: send the idea or the one workflow you want fixed — I'll reply with a scoped paid audit.
+> **CONTACT**: [github.com/manvenpratap](https://github.com/manvenpratap) · [linkedin.com/in/manvenpratapsingh](https://www.linkedin.com/in/manvenpratapsingh/)
+> **Best first step**: send the idea or the one workflow you want fixed — I'll reply with a scoped paid audit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dispatch-dark.svg" />
