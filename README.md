@@ -1,121 +1,132 @@
-![Manvendra Pratap Singh — The Trading Floor](assets/header.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+  <img alt="Manvendra Pratap Singh — Tactical Engineering Terminal" src="assets/hero-dark.svg" width="100%" />
+</picture>
 
-![Currently building](assets/currently-building.svg)
+<br />
 
-> I build production-grade tools that handle money, data, and scale — not demo apps.
-> AI makes me faster. Fourteen years of building securities and enterprise systems decides *what* to build, *how* it should work, and *whether it can be trusted*.
-> SME in securities order-trade processing, portfolio valuations, corporate actions, and crypto trading / staking, with onsite delivery in Switzerland, Israel, and Myanmar.
+```text
+[ BRIEFING // 00 ]
+I build production-grade tools that handle money, data, and scale — not demo apps.
+AI makes me faster. Fourteen years of building securities and enterprise systems decides
+WHAT to build, HOW it should work, and WHETHER it can be trusted.
 
-👉 **Got an idea?** Start with a paid 3–5 day audit / discovery — **$800–$1,500 / ₹65,000–₹1,25,000**. You leave with a working plan and a scoped build, not a sales call. Also open to senior full-time roles — BA / Development Lead in securities, fintech, and enterprise Java.
+DOMAIN SME   : Securities order-trade processing · Portfolio valuations · Corporate actions · Crypto trading / staking
+EXPERIENCE   : 14+ yrs TCS BaNCS Securities Processing (BA / Dev Lead / Onsite Delivery Manager)
+EDUCATION    : BE, Siddaganga Institute of Technology (2008–2012) · CGPA 9.03
+ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senior BA / Dev Lead roles · Freelance from July 2027
+```
 
-![The journey](assets/journey.svg)
-
----
-
-## 🤖 How I build with AI — idea to working app
-
-AI is my accelerator, not my architect. I use AI-assisted development to move from a rough idea to a working, reviewable application in weeks — and I apply the same discipline I use on systems that move real money.
-
-| Step | What happens | Who decides |
-|---|---|---|
-| **1. Conceive** | Turn a vague idea into a sharp problem, users, and success criteria. BA discovery, domain rules, money and data flows, edge cases. | Me — domain + BA judgment |
-| **2. Design** | Architecture, data model, integrations, and the build order. What to build first, what to leave out. | Me — 14 years of enterprise design |
-| **3. Build with AI** | AI-assisted coding for speed: scaffolding, boilerplate, tests, and iteration. Working software early, with weekly demos. | Me, directing and reviewing every step |
-| **4. Verify** | Senior review, not blind acceptance. Tests, reconciliation, security and data checks, and a manual walk-through of the workflows that matter. | Me — this is the part AI can't own |
-| **5. Ship** | A deployed, documented app you can use, with a handover — not a zip file and a hope. | Me |
-
-**What AI does:** speed, drafting, boilerplate, test coverage, and fast iteration.
-**What I do:** the idea, the architecture, the domain rules, the money correctness, and the final call on quality.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
+  <img alt="Live GitHub Telemetry — Updated daily via GitHub Actions" src="assets/telemetry-dark.svg" width="100%" />
+</picture>
 
 ---
 
-## 🛠️ What I do
+### `/// [ EXHIBIT GALLERY ] — LIVE PRODUCTION SPECIMENS`
 
-### 0. Idea → working app, with AI
-You bring the idea. I bring the discovery, architecture, and AI-assisted build — and ship a working app in 4–6 weeks.
+<a href="https://github.com/manvenpratap/codelens">
+  <img alt="SPEC-01 CodeLens — Offline AST Intelligence (3D Software City + Call Hierarchy)" src="assets/exhibit-01-codelens.png" width="100%" />
+</a>
 
-**Proof:** [CricOS](https://github.com/manvenpratap/CricOS) · [ProjectPulse](https://github.com/manvenpratap/ProjectPulse) · [Vaultra](https://github.com/manvenpratap/Vaultra)
-- A full product, not a prototype: users, data, money movement, and reporting
-- Weekly demos, so you see it working — and steer it — while it's being built
-- Fixed scope, fixed price, documented handover
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/manvenpratap/Vaultra">
+        <img alt="SPEC-02 Vaultra — Multi-Broker Trading & Indian Tax Desk" src="assets/exhibit-02-vaultra.png" width="100%" />
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/manvenpratap/CricOS">
+        <img alt="SPEC-03 CricOS — Unified Grassroots Cricket Operating System" src="assets/exhibit-03-cricos.png" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/manvenpratap/ProjectPulse">
+        <img alt="SPEC-04 ProjectPulse — Local-First PM Workstation & Gantt Scheduler" src="assets/exhibit-04-projectpulse.png" width="100%" />
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/manvenpratap/loglens">
+        <img alt="SPEC-05 LogLens — Zero-Install Browser Log Telemetry" src="assets/exhibit-05-loglens.png" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/manvenpratap/Synodix">
+        <img alt="SPEC-06 Synodix — Astrometric Triangulation Observatory" src="assets/exhibit-06-synodix.png" width="100%" />
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/manvenpratap/TallyPitch">
+        <img alt="SPEC-07 TallyPitch — Grassroots Cricket Scoring PWA" src="assets/exhibit-07-tallypitch.png" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
 
-### 1. Enterprise Java modernisation
-Codebase audits, legacy migration, and codebase intelligence for large Java systems.
-
-**Proof:** [JavaLens](https://github.com/manvenpratap/JavaLens) · [codelens](https://github.com/manvenpratap/codelens)
-- Zero-dependency AST analysis using the Java Compiler Tree API
-- Call graphs, field-mutation tracing, author churn, archetype classification (BaNCS / Spring / DDD)
-- Semantic diff + policy-guided merge between versions
-
-### 2. Fintech & trading tools
-Portfolio, broker integrations, and Indian tax reporting.
-
-**Proof:** [Vaultra](https://github.com/manvenpratap/Vaultra)
-- Multi-broker Zerodha + Upstox workstation, real-time portfolio, FastAPI + Next.js
-- Indian tax suite: ITR 112A/111A, AIS/26AS reconciliation, advance tax, HUF, F&O audit
-- 921 commits
-
-### 3. Full-stack SaaS MVPs
-Working MVPs in 4–6 weeks, with weekly demos.
-
-**Proof:** [CricOS](https://github.com/manvenpratap/CricOS) · [ProjectPulse](https://github.com/manvenpratap/ProjectPulse)
-- CricOS: TypeScript monorepo, Fastify, Postgres, live SSE broadcast, double-entry ledger with GST, provider marketplace
-- ProjectPulse: React 19 + TypeScript, Gantt, RAID, bi-directional Excel sync, offline-first
-
-**Also:** [LogLens](https://github.com/manvenpratap/loglens) — privacy-first, zero-install log analysis in the browser: timelines, call trees, regex parsers, stats dashboards.
-
----
-
-## ⭐ Featured work — custom cards, not generic pins
-
-| | |
-|---|---|
-| [![Vaultra](assets/vaultra-card.svg)](https://github.com/manvenpratap/Vaultra) | [![CricOS](assets/cricos-card.svg)](https://github.com/manvenpratap/CricOS) |
-| [![ProjectPulse](assets/projectpulse-card.svg)](https://github.com/manvenpratap/ProjectPulse) | [![JavaLens](assets/javalens-card.svg)](https://github.com/manvenpratap/JavaLens) |
-
-| Project | What it is | Stack |
-|---|---|---|
-| [Vaultra](https://github.com/manvenpratap/Vaultra) | Multi-broker family trading + Indian tax workstation | TypeScript, Python, FastAPI, Next.js |
-| [CricOS](https://github.com/manvenpratap/CricOS) | Cricket tournament OS — scoring, marketplace, settlements | TypeScript, Fastify, Postgres |
-| [ProjectPulse](https://github.com/manvenpratap/ProjectPulse) | Local-first project management, Gantt + Excel sync | React, TypeScript |
-| [JavaLens](https://github.com/manvenpratap/JavaLens) | Precision Java AST static analysis, zero dependencies | Java 17+ |
-| [LogLens](https://github.com/manvenpratap/loglens) | Browser log analysis & telemetry workstation | HTML, JS |
-| [TallyPitch](https://github.com/manvenpratap/TallyPitch) | Grassroots cricket scoring, DLS, NRR, OBS overlays | HTML |
+<img alt="SPEC-08 The Tata Story — 159-Year Cash Flow Atlas (Private Build)" src="assets/exhibit-08-tata-story.png" width="100%" />
 
 ---
 
-## 📊 GitHub at a glance
+### `/// [ PROTOCOL // PRC-05 ] — HOW I BUILD WITH AI`
 
-<div align="center">
-
-![Manvendra's GitHub stats](https://github-readme-stats.vercel.app/api?username=manvenpratap&show_icons=true&theme=tokyonight&hide_border=true&count_private=false)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=manvenpratap&layout=compact&theme=tokyonight&hide_border=true)
-
-</div>
-
----
-
-## 💼 How to work with me
-
-1. **Paid audit / discovery** — 3–5 days, fixed price, ends with a written plan and a scoped build
-2. **Feature sprint** — 1–2 weeks, fixed scope
-3. **MVP sprint** — 4–6 weeks, fixed scope, weekly demos
-
-**Pricing to start:**
-- Audit / discovery: $800–$1,500 / ₹65,000–₹1,25,000
-- Sprint: $1,500–$3,000 / ₹1.25–2.5 lakh
-- MVP: $6,000–$12,000 / ₹5–10 lakh
-- Hourly, global expert work: $60–$90/hr
-
-**Background:** 14+ years at TCS, BaNCS Securities Processing — Business Analyst and Development Lead, Onsite Delivery Manager in Berne, Switzerland, Jerusalem, Israel, and Yangon, Myanmar. Extensive AI tooling in my current role, leading the unification of TCS BaNCS Custody & Brokerage. BE, Siddaganga Institute of Technology, 2008–2012, CGPA 9.03.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/protocol-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/protocol-light.svg" />
+  <img alt="5-Stage AI-Accelerated Engineering Protocol" src="assets/protocol-dark.svg" width="100%" />
+</picture>
 
 ---
 
-## 📫 Get in touch
+### `/// [ REPOSITORY REGISTRY ] — COMPLETE INDEX`
 
-- GitHub: [@manvenpratap](https://github.com/manvenpratap)
-- LinkedIn: [manvenpratapsingh](https://www.linkedin.com/in/manvenpratapsingh/)
-- Open to: senior full-time roles & freelance from July 2027 — can resign immediately for the right role, 90-day notice — India & global, IST hours
-- Best first step: tell me the idea, or the one workflow you want fixed, and I’ll propose a paid audit for it.
+| ID | UNIT | ACCESS | PRIMARY STACK | COMMITS | CORE CAPABILITY |
+| :--- | :--- | :---: | :--- | :---: | :--- |
+| `01` | [**codelens**](https://github.com/manvenpratap/codelens) | `PUBLIC` | Java 17+, Three.js, H2, Lucene | `312` | 100% offline AST intelligence, 3D City, call graphs, blast-radius Sankey |
+| `02` | [**JavaLens**](https://github.com/manvenpratap/JavaLens) ★1 | `PUBLIC` | Java 17+, Compiler Tree API | `90` | Zero-dependency AST static analysis, semantic diff & policy-guided merge |
+| `03` | [**Vaultra**](https://github.com/manvenpratap/Vaultra) | `PUBLIC` | TypeScript, Python, FastAPI, Next.js | `921` | Zero-cost Zerodha/Upstox family desk, ITR 112A/111A, AIS/26AS, F&O audit |
+| `04` | [**CricOS**](https://github.com/manvenpratap/CricOS) | `PUBLIC` | TypeScript, Fastify, Postgres, SSE | `183` | MCC 42-Law FSM, live SSE broadcasts, marketplace, double-entry GST ledger |
+| `05` | [**TallyPitch**](https://github.com/manvenpratap/TallyPitch) | `PUBLIC` | HTML, TypeScript, PWA | `89` | Ad-free grassroots scoring, 0ms rollback, DLS, 3-decimal NRR, OBS overlays |
+| `06` | [**ProjectPulse**](https://github.com/manvenpratap/ProjectPulse) | `PUBLIC` | React 19, TypeScript, SheetJS | `226` | Local-first PM workstation, Gantt scheduler, RAID, Excel sync |
+| `07` | [**ProjectPulse-Html**](https://github.com/manvenpratap/ProjectPulse-Html) ★1 | `PUBLIC` | Vanilla HTML5/JS/CSS, IndexedDB | `606` | Zero-server ~80k LOC PM monolith with compiled Archify diagrams |
+| `08` | [**loglens**](https://github.com/manvenpratap/loglens) | `PUBLIC` | HTML5, Web Workers, Streams API | `296` | Privacy-first browser trace waterfalls, call trees, regex workbench |
+| `09` | [**Synodix**](https://github.com/manvenpratap/Synodix) | `PUBLIC` | TypeScript, Python, SwissEph, DE421 | `154` | Dual-engine celestial mechanics cross-validating 9 world traditions |
+| `10` | [**DataForge**](https://github.com/manvenpratap/DataForge) | `PUBLIC` | HTML, Python, JS | `4` | Single-file, browser-local spreadsheet explorer & live dashboard |
+| `11` | `TheTataStory` | `PRIVATE` | Three.js, WebGL, GLSL | — | 159-year corporate cash-flow & trusts ownership research terminal (1868–2026) |
+| `12` | `SkyDex` | `PRIVATE` | Three.js, R3F, ADS-B, Gemini AI | — | Live-aircraft celestial intercept globe & real-time telemetry HUD |
 
-![— Manvendra](assets/signature.svg)
+---
+
+### `/// [ GLOBAL DELIVERY THEATER ]`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ops-map-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/ops-map-light.svg" />
+  <img alt="Global Onsite Delivery Theater — Berne, Jerusalem, Bengaluru, Yangon" src="assets/ops-map-dark.svg" width="100%" />
+</picture>
+
+---
+
+### `/// [ ENGAGEMENT & DISPATCH ]`
+
+| TRACK | DURATION | FIXED FEE | DELIVERABLE |
+| :--- | :---: | :--- | :--- |
+| **01 // PAID AUDIT & DISCOVERY** | `3–5 DAYS` | `$800–$1,500` · `₹65k–₹1.25L` | Architecture blueprint, data/money flow audit, scoped build plan |
+| **02 // FEATURE SPRINT** | `1–2 WEEKS` | `$1,500–$3,000` · `₹1.25L–₹2.5L` | Fixed-scope production feature with tests & handover |
+| **03 // MVP SPRINT** | `4–6 WEEKS` | `$6,000–$12,000` · `₹5L–₹10L` | Working app, weekly demos, deployed & documented |
+| **04 // ADVISORY / HOURLY** | `FLEXIBLE` | `$60–$90 / HR` | Securities processing, Java modernization, AI-assisted delivery |
+
+> **CONTACT**: [`github.com/manvenpratap`](https://github.com/manvenpratap) &nbsp;·&nbsp; [`linkedin.com/in/manvenpratapsingh`](https://www.linkedin.com/in/manvenpratapsingh/) &nbsp;·&nbsp; **Best first step**: send the idea or the one workflow you want fixed — I'll reply with a scoped paid audit.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dispatch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/dispatch-light.svg" />
+  <img alt="End of Dossier — Manvendra Pratap Singh" src="assets/dispatch-dark.svg" width="100%" />
+</picture>
