@@ -265,10 +265,10 @@ def render_svg(m: dict, mode: str) -> str:
     # KPI boxes (4 across)
     apps_count = max(0, m["repos"] - 1)
     kpis = [
-        ("CONTRIBUTIONS // 365D", f"{m['total_contribs']:,}", f"PEAK {m['peak_count']} ON {m['peak_date']}", True),
-        ("PUBLIC REPOSITORIES", f"{m['repos']:02d}", f"{m['stars']:02d} STARS · {apps_count} APPS + PROFILE", False),
-        ("ACTIVE BUILD DAYS", f"{m['active_days']}", f"OUT OF 365 ({round(m['active_days']*100/365)}%)", False),
-        ("LONGEST STREAK", f"{m['longest_streak']}D", f"CURRENT PULSE: {m['trailing_streak']}D", False),
+        ("CONTRIBUTIONS (365D)", f"{m['total_contribs']:,}", f"Peak {m['peak_count']} on {m['peak_date']}", True),
+        ("PUBLIC REPOSITORIES", f"{m['repos']:02d}", f"{m['stars']} stars · {apps_count} apps + profile", False),
+        ("ACTIVE BUILD DAYS", f"{m['active_days']}", f"Out of 365 ({round(m['active_days']*100/365)}%)", False),
+        ("LONGEST STREAK", f"{m['longest_streak']}d", f"Current streak: {m['trailing_streak']}d", False),
     ]
     kpi_svg = []
     kw = 284
@@ -278,54 +278,41 @@ def render_svg(m: dict, mode: str) -> str:
         val_col = p["accent"] if hi else p["fg"]
         kpi_svg.append(
             f'{border_right}'
-            f'<text x="{x + 16}" y="66" font-family="{mono}" font-size="10" fill="{p["muted"]}" letter-spacing="0.09em">[ {label} ]</text>'
+            f'<text x="{x + 16}" y="66" font-family="{mono}" font-size="10" fill="{p["muted"]}" letter-spacing="0.08em">{label}</text>'
             f'<text class="tnum" x="{x + 16}" y="114" font-family="{sans}" font-weight="900" font-size="44" fill="{val_col}" letter-spacing="-0.035em">{big}</text>'
-            f'<text class="tnum" x="{x + 16}" y="132" font-family="{mono}" font-size="9.5" fill="{p["muted"]}" letter-spacing="0.05em">{sub}</text>'
+            f'<text class="tnum" x="{x + 16}" y="132" font-family="{sans}" font-size="11" fill="{p["muted"]}">{sub}</text>'
         )
 
-    # Scanline overlay pattern for CRT dark mode only (placed behind foreground text)
-    scan_def = ""
-    scan_rect = ""
-    if mode == "dark":
-        scan_def = (
-            '<pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">'
-            '<rect y="0" width="4" height="1" fill="#000000" fill-opacity="0.20"/>'
-            '</pattern>'
-        )
-        scan_rect = f'<rect x="0" y="0" width="{w}" height="{h}" fill="url(#crt)" pointer-events="none"/>'
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Live Telemetry for {USERNAME}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Activity for {USERNAME}">
   <defs>
-    {scan_def}
     <style>
       .tnum {{ font-variant-numeric: tabular-nums; }}
       .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
-      @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+      @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
       @media (prefers-reduced-motion: reduce) {{
         .pulse {{ animation: none !important; opacity: 1 !important; }}
       }}
     </style>
   </defs>
   <rect width="{w}" height="{h}" fill="{p['bg']}"/>
-  {scan_rect}
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" fill="none" stroke="{p['rule_hi']}" stroke-width="1"/>
 
-  <!-- Top Telemetry Header -->
+  <!-- Top Header -->
   <rect x="0" y="0" width="{w}" height="44" fill="{p['panel']}"/>
   <line x1="0" y1="44" x2="{w}" y2="44" stroke="{p['rule']}" stroke-width="1"/>
   <rect x="0" y="0" width="6" height="44" fill="{p['accent']}"/>
-  <text x="20" y="26" font-family="{mono}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.14em">SYS.TELEMETRY // {USERNAME.upper()}</text>
-  <text x="360" y="26" font-family="{mono}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.09em">SOURCE: GITHUB GRAPHQL API [LIVE]</text>
-  <rect class="pulse" x="980" y="18" width="8" height="8" fill="{p['green']}"/>
-  <text x="996" y="26" font-family="{mono}" font-size="10.5" fill="{p['fg']}" letter-spacing="0.09em">AUTO-SYNC: DAILY UTC</text>
+  <text x="20" y="26" font-family="{mono}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.11em">GITHUB ACTIVITY · {USERNAME.upper()}</text>
+  <text x="348" y="26" font-family="{mono}" font-size="10.5" fill="{p['muted']}" letter-spacing="0.07em">SOURCE: GITHUB GRAPHQL API</text>
+  <rect class="pulse" x="978" y="18" width="8" height="8" fill="{p['green']}"/>
+  <text x="994" y="26" font-family="{mono}" font-size="10.5" fill="{p['fg']}" letter-spacing="0.07em">UPDATED DAILY UTC</text>
 
   <!-- KPI Strip -->
   {''.join(kpi_svg)}
   <line x1="0" y1="142" x2="{w}" y2="142" stroke="{p['rule']}" stroke-width="1"/>
 
   <!-- Section Tag: Contribution Matrix -->
-  <text x="32" y="158" font-family="{mono}" font-size="10" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.1em">/// 52-WEEK PHOSPHOR CONTRIBUTION MATRIX</text>
-  <text x="1032" y="158" font-family="{mono}" font-size="10" fill="{p['muted']}" letter-spacing="0.08em">12WK VELOCITY</text>
+  <text x="32" y="158" font-family="{mono}" font-size="10" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.09em">52-WEEK CONTRIBUTION MATRIX</text>
+  <text x="1032" y="158" font-family="{mono}" font-size="10" fill="{p['muted']}" letter-spacing="0.07em">12-WEEK VELOCITY</text>
   {''.join(months)}
   {''.join(cells)}
 
@@ -333,7 +320,7 @@ def render_svg(m: dict, mode: str) -> str:
   <rect x="1032" y="170" width="138" height="132" fill="{p['panel2']}" stroke="{p['rule']}" stroke-width="1"/>
   <line x1="1040" y1="286" x2="1164" y2="286" stroke="{p['rule_hi']}" stroke-width="1"/>
   {''.join(bars)}
-  <text class="tnum" x="1042" y="187" font-family="{mono}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.05em">MAX/WK: {wmax}</text>
+  <text class="tnum" x="1042" y="187" font-family="{mono}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.04em">MAX {wmax}/WK</text>
   <text class="tnum" x="1042" y="297" font-family="{mono}" font-size="8.5" fill="{p['dim']}" letter-spacing="0.04em">-12W</text>
   <text class="tnum" x="1141" y="297" font-family="{mono}" font-size="8.5" fill="{p['dim']}" letter-spacing="0.04em">NOW</text>
 
@@ -350,21 +337,13 @@ def render_svg(m: dict, mode: str) -> str:
   <rect x="866" y="327" width="10" height="10" fill="{p['cell_3']}"/>
   <rect x="880" y="327" width="10" height="10" fill="{p['cell_4']}"/>
   <text x="896" y="336" font-family="{mono}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.07em">PEAK</text>
-  <text class="tnum" x="790" y="354" font-family="{mono}" font-size="10" fill="{p['muted']}" letter-spacing="0.06em">SYNCED: {m['updated_utc']}</text>
+  <text class="tnum" x="790" y="354" font-family="{mono}" font-size="10" fill="{p['muted']}" letter-spacing="0.05em">SYNCED: {m['updated_utc']}</text>
 
-  <!-- Footer micro-rail -->
+  <!-- Footer rail -->
   <line x1="0" y1="366" x2="{w}" y2="366" stroke="{p['rule']}" stroke-width="1"/>
   <rect x="0" y="366" width="{w}" height="26" fill="{p['panel']}"/>
-  <text x="32" y="383" font-family="{mono}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.1em">UNIT / TLM-02  ·  NO THIRD-PARTY BADGE PROXIES  ·  ZERO-FLAKE SELF-HOSTED SVG</text>
-  <text class="tnum" x="1032" y="383" font-family="{mono}" font-size="9.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.1em">REV 2027.01</text>
-
-  <!-- Mechanical Crosshairs -->
-  {cross(12, 56, p['rule_hi'])}
-  {cross(w - 12, 56, p['rule_hi'])}
-  {cross(12, 142, p['accent'])}
-  {cross(w - 12, 142, p['accent'])}
-  {cross(12, 312, p['rule_hi'])}
-  {cross(w - 12, 312, p['rule_hi'])}
+  <text x="32" y="383" font-family="{mono}" font-size="9.5" fill="{p['muted']}" letter-spacing="0.07em">SELF-HOSTED SVG · GENERATED DIRECTLY FROM GITHUB GRAPHQL API</text>
+  <text class="tnum" x="1084" y="383" font-family="{mono}" font-size="9.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.08em">2027.01</text>
 </svg>
 '''
 
