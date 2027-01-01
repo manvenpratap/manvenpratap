@@ -26,49 +26,48 @@ I build production tools that handle money, data, and scale. AI makes me faster;
 ### Selected Work
 
 <a href="https://github.com/manvenpratap/codelens">
-  <img alt="SPEC-01 CodeLens — Offline AST Intelligence (3D Software City and Call Hierarchy)" src="assets/exhibit-01-codelens.png" width="100%" />
+  <img alt="SPEC-01 CodeLens — Offline AST Intelligence (3D Software City, Call Hierarchy, and Blast-Radius Sankey)" src="assets/exhibit-01-codelens.png" width="100%" />
 </a>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/manvenpratap/Vaultra">
-        <img alt="SPEC-02 Vaultra — Multi-Broker Trading & Indian Tax Desk" src="assets/exhibit-02-vaultra.png" width="100%" />
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/manvenpratap/CricOS">
-        <img alt="SPEC-03 CricOS — Unified Grassroots Cricket Operating System" src="assets/exhibit-03-cricos.png" width="100%" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/manvenpratap/ProjectPulse">
-        <img alt="SPEC-04 ProjectPulse — Local-First PM Workstation & Executive Cockpit" src="assets/exhibit-04-projectpulse.png" width="100%" />
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/manvenpratap/loglens">
-        <img alt="SPEC-05 LogLens — Zero-Install Browser Log Telemetry" src="assets/exhibit-05-loglens.png" width="100%" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/manvenpratap/Synodix">
-        <img alt="SPEC-06 Synodix — Astrometric Triangulation Observatory" src="assets/exhibit-06-synodix.png" width="100%" />
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/manvenpratap/TallyPitch">
-        <img alt="SPEC-07 TallyPitch — Grassroots Cricket Scoring PWA" src="assets/exhibit-07-tallypitch.png" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
+<br />
 
-<img alt="SPEC-08 The Tata Story — 159-Year Cash Flow Atlas (Private Build)" src="assets/exhibit-08-tata-story.png" width="100%" />
+<a href="https://github.com/manvenpratap/Vaultra">
+  <img alt="SPEC-02 Vaultra — Multi-Broker Trading & Indian Tax Desk (Margin Matrix, Stat-Arb Pair Basket, and Holdings Signals)" src="assets/exhibit-02-vaultra.png" width="100%" />
+</a>
+
+<br />
+
+<a href="https://github.com/manvenpratap/CricOS">
+  <img alt="SPEC-03 CricOS — Cricket Operating System (3D Hawkeye Wagon Wheel, Live Match Cockpit, and Pitch Map Win Simulator)" src="assets/exhibit-03-cricos.png" width="100%" />
+</a>
+
+<br />
+
+<a href="https://github.com/manvenpratap/ProjectPulse">
+  <img alt="SPEC-04 ProjectPulse — Local-First PM Workstation (Executive Cockpit, Gantt Scheduler, and Resource Heatmap)" src="assets/exhibit-04-projectpulse.png" width="100%" />
+</a>
+
+<br />
+
+<a href="https://github.com/manvenpratap/loglens">
+  <img alt="SPEC-05 LogLens — Browser Log Analyzer (Split Waterfall and Call Tree, Trace Topology, and SLA Latency Stats)" src="assets/exhibit-05-loglens.png" width="100%" />
+</a>
+
+<br />
+
+<a href="https://github.com/manvenpratap/Synodix">
+  <img alt="SPEC-06 Synodix — Astrometric Observatory (9-Tradition Kundali Deck, Consensus Radar, and Corroboration Dossier)" src="assets/exhibit-06-synodix.png" width="100%" />
+</a>
+
+<br />
+
+<a href="https://github.com/manvenpratap/TallyPitch">
+  <img alt="SPEC-07 TallyPitch — Grassroots Cricket Scoring PWA (Live Scoring Console, Tournaments and NRR, and Digital Scorecard)" src="assets/exhibit-07-tallypitch.png" width="100%" />
+</a>
+
+<br />
+
+<img alt="SPEC-08 The Tata Story — 159-Year Cash Flow Atlas (Historical Atlas, TCS Cash Pump, and 25-Year Capital Engine — Private Build)" src="assets/exhibit-08-tata-story.png" width="100%" />
 
 ---
 

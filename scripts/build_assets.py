@@ -397,6 +397,40 @@ def make_exhibit_plate(
         else:
             framed = cover_crop(src, vw, vh, sp.get("fx", 0.5), sp.get("fy", 0.5))
         canvas.paste(framed, (vx0, vy0))
+    elif len(image_specs) == 3:
+        # Asymmetric 3-panel editorial collage: exact ~16:9 hero left + 2 stacked feature panels right
+        gap = 8
+        left_w = int((vw - gap) * 0.64)
+        right_w = vw - left_w - gap
+        top_h_r = (vh - gap) // 2
+        bot_h_r = vh - top_h_r - gap
+        slots = [
+            (vx0, vy0, left_w, vh),
+            (vx0 + left_w + gap, vy0, right_w, top_h_r),
+            (vx0 + left_w + gap, vy0 + top_h_r + gap, right_w, bot_h_r),
+        ]
+        for idx, ((px, py, pw, ph), sp) in enumerate(zip(slots, image_specs)):
+            # Reserve a dedicated 24px label bar below each image so zero app pixels are ever covered
+            bar_h = 24 if sp.get("tag") else 0
+            img_h = ph - bar_h
+            src = Image.open(sp["path"]).convert("RGB")
+            if "crop" in sp:
+                l, t, r, b = sp["crop"]
+                sw, sh = src.size
+                src = src.crop((int(sw * l), int(sh * t), int(sw * r), int(sh * b)))
+            if sp.get("fit") == "contain":
+                framed = contain_fit(src, pw, img_h, bg=sp.get("bg", BG))
+            else:
+                framed = cover_crop(src, pw, img_h, sp.get("fx", 0.5), sp.get("fy", 0.5))
+            canvas.paste(framed, (px, py))
+            if bar_h:
+                by0 = py + img_h
+                draw.rectangle([px, by0, px + pw, py + ph], fill=PANEL)
+                draw.line([(px, by0), (px + pw, by0)], fill=RULE_HI, width=1)
+                dot_col = RED if idx == 0 else MUTED
+                draw.rectangle([px + 10, by0 + 9, px + 15, by0 + 14], fill=dot_col)
+                draw.text((px + 22, by0 + 4), sp["tag"], font=f_mono_xs, fill=FG if idx == 0 else MUTED)
+            draw.rectangle([px - 1, py - 1, px + pw + 1, py + ph + 1], outline=RULE_HI, width=1)
     else:
         left_w = int(vw * 0.58)
         gap = 8
@@ -445,6 +479,9 @@ def main() -> None:
         print(f"Wrote hero, protocol, ops-map, dispatch SVGs ({mode})")
 
     M = Path("/Volumes/Study/Projects/LinkedIn/media")
+    MT = Path("/Volumes/Study/Projects/MultiTrader/tests/screenshots")
+    CR = Path("/Volumes/Study/Projects/CricOS/tests/screenshots")
+    TS = Path("/Volumes/Study/Projects/TheTataStory/.impeccable/review")
 
     make_exhibit_plate(
         ASSETS / "exhibit-01-codelens.png",
@@ -455,10 +492,11 @@ def main() -> None:
         metrics="312 COMMITS · 100% OFFLINE · 608-CLASS CITY",
         caption="3D Software City, force-directed call graphs, and blast-radius Sankey with zero cloud IP exposure",
         image_specs=[
-            {"path": M / "01_codelens/02_3d_software_city_macro.png", "tag": "VIEW A · 3D SOFTWARE CITY", "fx": 0.48, "fy": 0.50},
-            {"path": M / "01_codelens/10_cyber_dark_cockpit_full.png", "tag": "VIEW B · CALL HIERARCHY", "fx": 0.50, "fy": 0.48},
+            {"path": M / "01_codelens/02_3d_software_city_macro.png", "tag": "3D SOFTWARE CITY", "fx": 0.48, "fy": 0.50},
+            {"path": M / "01_codelens/10_cyber_dark_cockpit_full.png", "tag": "CALL HIERARCHY", "fx": 0.50, "fy": 0.48},
+            {"path": M / "01_codelens/04_blast_radius_sankey_flow.png", "tag": "BLAST-RADIUS SANKEY", "fx": 0.46, "fy": 0.45},
         ],
-        size=(1600, 760),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -468,11 +506,13 @@ def main() -> None:
         title="Vaultra: Trading & Tax Desk",
         stack="TYPESCRIPT · PYTHON · FASTAPI · NEXT.JS · WEBSOCKETS",
         metrics="921 COMMITS · ZERODHA + UPSTOX",
-        caption="Multi-broker margin matrix, 12-algo dial, Markov regime graph, and 112A tax hub",
+        caption="Multi-broker margin matrix, 12-algo dial, stat-arb pair basket, and live holdings signals",
         image_specs=[
-            {"path": Path("/Volumes/Study/Projects/MultiTrader/tests/screenshots/yield_hub_spectrum_dusk.png"), "fit": "contain", "bg": (16, 19, 35)},
+            {"path": MT / "yield_hub_spectrum_dusk.png", "tag": "MARGIN, ALGOS & TAX", "fit": "contain", "bg": (16, 19, 35)},
+            {"path": MT / "pair_modal_desktop_dusk.png", "tag": "STAT-ARB PAIR BASKET", "fit": "contain", "bg": (21, 24, 45)},
+            {"path": MT / "equity_popover_compact_zen.png", "tag": "HOLDINGS & AI SIGNALS", "crop": (0.14, 0.05, 1.0, 0.96), "fx": 0.50, "fy": 0.35},
         ],
-        size=(1100, 740),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -482,11 +522,13 @@ def main() -> None:
         title="CricOS: Cricket Operating System",
         stack="TYPESCRIPT · FASTIFY · POSTGRES · SSE",
         metrics="183 COMMITS · 42 MCC LAWS FSM",
-        caption="3D Hawkeye wagon wheel, live SSE scoring, and double-entry ledger",
+        caption="3D Hawkeye wagon wheel, live match cockpit, and pitch map win-probability simulator",
         image_specs=[
-            {"path": Path("/Volumes/Study/Projects/CricOS/tests/screenshots/3d_stadium_night.png"), "crop": (0.19, 0.08, 0.99, 0.80), "fit": "contain", "bg": (6, 10, 18)},
+            {"path": CR / "3d_stadium_night.png", "tag": "3D HAWKEYE WAGON WHEEL", "crop": (0.19, 0.08, 0.99, 0.80), "fit": "contain", "bg": (6, 10, 18)},
+            {"path": CR / "desktop_theme_stadium.png", "tag": "LIVE MATCH COCKPIT", "crop": (0.0, 0.07, 0.72, 0.84), "fx": 0.45, "fy": 0.40},
+            {"path": CR / "flagship_pitch_map_win_simulator.png", "tag": "PITCH MAP & WIN SIM", "crop": (0.535, 0.07, 0.985, 0.80), "fit": "contain", "bg": (255, 255, 255)},
         ],
-        size=(1100, 740),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -496,11 +538,13 @@ def main() -> None:
         title="ProjectPulse: PM Workstation",
         stack="VANILLA JS · REACT 19 · SHEETJS · INDEXEDDB",
         metrics="606+226 COMMITS · 1★ · OFFLINE",
-        caption="Executive steering cockpit, PHI/SPI/CPI gauges, Gantt, and Excel sync",
+        caption="Executive steering cockpit with PHI/SPI/CPI gauges, Gantt scheduler, and resource heatmap",
         image_specs=[
-            {"path": M / "09_projectpulse/01_overview_dashboard.png", "fit": "contain", "bg": (5, 5, 5)},
+            {"path": M / "09_projectpulse/01_overview_dashboard.png", "tag": "EXECUTIVE COCKPIT", "fit": "contain", "bg": (5, 5, 5)},
+            {"path": M / "09_projectpulse/02_gantt_scheduler.png", "tag": "GANTT SCHEDULER", "fx": 0.42, "fy": 0.30},
+            {"path": M / "09_projectpulse/06_weekly_scheduler.png", "tag": "RESOURCE HEATMAP", "fx": 0.50, "fy": 0.38},
         ],
-        size=(1100, 740),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -510,11 +554,13 @@ def main() -> None:
         title="LogLens: Browser Log Analyzer",
         stack="HTML5 · WEB WORKERS · STREAMS API",
         metrics="296 COMMITS · ZERO UPLOAD",
-        caption="Split trace waterfall and execution call tree with SLA breach detection",
+        caption="Split trace waterfall and execution call tree, topology graph, and SLA latency analytics",
         image_specs=[
-            {"path": M / "08_loglens/04_split_view.png", "fit": "contain", "bg": (3, 6, 9)},
+            {"path": M / "08_loglens/04_split_view.png", "tag": "WATERFALL & CALL TREE", "fit": "contain", "bg": (3, 6, 9)},
+            {"path": M / "08_loglens/07_graph_topology.png", "tag": "TRACE TOPOLOGY", "fx": 0.50, "fy": 0.36},
+            {"path": M / "08_loglens/06_statistics_dashboard.png", "tag": "SLA & LATENCY STATS", "fx": 0.50, "fy": 0.30},
         ],
-        size=(1100, 740),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -524,11 +570,13 @@ def main() -> None:
         title="Synodix: Astrometric Observatory",
         stack="PYTHON · FASTAPI · REACT 19 · JPL DE421",
         metrics="154 COMMITS · 9 TRADITIONS",
-        caption="Dual-engine SwissEph and JPL DE421 Kundali with 9-civilization deck",
+        caption="Dual-engine SwissEph and JPL DE421 Kundali, consensus radar matrix, and corroboration dossier",
         image_specs=[
-            {"path": M / "05_synodix/02_traditions_matrix_9_systems.png", "fit": "contain", "bg": (18, 16, 14)},
+            {"path": M / "05_synodix/02_traditions_matrix_9_systems.png", "tag": "9-TRADITION KUNDALI", "fit": "contain", "bg": (18, 16, 14)},
+            {"path": M / "05_synodix/05_harmonic_aspect_radars.png", "tag": "CONSENSUS RADAR", "crop": (0.18, 0.14, 0.96, 0.86), "fit": "contain", "bg": (18, 16, 14)},
+            {"path": M / "05_synodix/07_executive_reading_dossier.png", "tag": "CORROBORATION DOSSIER", "crop": (0.18, 0.14, 0.96, 0.86), "fx": 0.50, "fy": 0.35},
         ],
-        size=(1100, 740),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -538,11 +586,13 @@ def main() -> None:
         title="TallyPitch: Match Scoring PWA",
         stack="HTML · TYPESCRIPT · DLS · OBS OVERLAYS",
         metrics="89 COMMITS · 0MS ROLLBACK",
-        caption="Ad-free live scoring console, DLS, win predictor, and OBS stream strips",
+        caption="Live ball-by-ball console, tournament ICC NRR standings, and full digital scorecard",
         image_specs=[
-            {"path": M / "03_tallypitch/01_ball_by_ball_scoring_console.png", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+            {"path": M / "03_tallypitch/01_ball_by_ball_scoring_console.png", "tag": "LIVE SCORING CONSOLE", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+            {"path": M / "03_tallypitch/05_tournament_standings_nrr.png", "tag": "TOURNAMENTS & NRR", "crop": (0.24, 0.09, 0.76, 0.92), "fx": 0.50, "fy": 0.86},
+            {"path": M / "03_tallypitch/03_digital_scorecard_breakdown.png", "tag": "SCORECARD & CHARTS", "crop": (0.24, 0.09, 0.76, 0.88), "fx": 0.50, "fy": 0.35},
         ],
-        size=(1100, 740),
+        size=(1600, 748),
     )
 
     make_exhibit_plate(
@@ -552,11 +602,13 @@ def main() -> None:
         title="The Tata Story: 159-Year Cash Flow Atlas (1868–2026)",
         stack="THREE.JS · WEBGL · GLSL SHADERS · CAPITAL-FLOW TOPOLOGY · ARCHIFY",
         metrics="PRIVATE REPO · 32 ENTITIES · 18 MODULES",
-        caption="Interactive 1868–2026 historical atlas modeling 66% trusts ownership and TCS cash pump",
+        caption="Interactive 1868–2026 historical atlas, HoldCo cash pump topology, and 25-year capital engine",
         image_specs=[
-            {"path": Path("/Volumes/Study/Projects/TheTataStory/.impeccable/review/redesign_odyssey_hero_dark.png"), "crop": (0.0, 0.0, 1.0, 0.89), "fit": "contain", "bg": (3, 7, 15)},
+            {"path": TS / "redesign_odyssey_hero_dark.png", "tag": "159-YEAR ATLAS (1868–2026)", "crop": (0.0, 0.0, 1.0, 0.89), "fit": "contain", "bg": (3, 7, 15)},
+            {"path": M / "04_the_tata_story/01_hero_institutional_terminal.png", "tag": "TCS CASH PUMP & HOLDCO", "crop": (0.12, 0.04, 0.99, 0.96), "fit": "contain", "bg": (11, 15, 23)},
+            {"path": M / "04_the_tata_story/02_capital_allocation_engine.png", "tag": "25-YR CAPITAL ENGINE", "crop": (0.12, 0.05, 0.99, 0.95), "fx": 0.50, "fy": 0.48},
         ],
-        size=(1600, 960),
+        size=(1600, 756),
         is_private=True,
     )
 
