@@ -109,7 +109,7 @@ ENGAGEMENT   : Paid 3–5 day audit ($800–$1,500 / ₹65k–₹1.25L) · Senio
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ops-map-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/ops-map-light.svg" />
-  <img alt="Global Onsite Delivery Theater — Berne, Jerusalem, Bengaluru, Yangon" src="assets/ops-map-dark.svg" width="100%" />
+  <img alt="Global Onsite Delivery Theater — Berne, Jerusalem, Gurugram, Yangon" src="assets/ops-map-dark.svg" width="100%" />
 </picture>
 
 ---
