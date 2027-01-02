@@ -83,20 +83,28 @@ I build production tools that handle money, data, and scale. AI makes me faster;
 
 ### Repository Index
 
-| # | Repository | Access | Primary Stack | Commits | Core Capability |
-| :--- | :--- | :---: | :--- | :---: | :--- |
-| `01` | [**codelens**](https://github.com/manvenpratap/codelens) | Public | Java 17+, Three.js, H2, Lucene | `312` | 100% offline AST intelligence, 3D City, call graphs, blast-radius Sankey |
-| `02` | [**JavaLens**](https://github.com/manvenpratap/JavaLens) ★1 | Public | Java 17+, Compiler Tree API | `90` | Zero-dependency AST static analysis, semantic diff & policy-guided merge |
-| `03` | [**Vaultra**](https://github.com/manvenpratap/Vaultra) | Public | TypeScript, Python, FastAPI, Next.js | `921` | Zero-cost Zerodha & Upstox family desk, ITR 112A & 111A, AIS & 26AS, F&O audit |
-| `04` | [**CricOS**](https://github.com/manvenpratap/CricOS) | Public | TypeScript, Fastify, Postgres, SSE | `183` | MCC 42-Law FSM, live SSE broadcasts, marketplace, double-entry GST ledger |
-| `05` | [**TallyPitch**](https://github.com/manvenpratap/TallyPitch) | Public | HTML, TypeScript, PWA | `89` | Ad-free grassroots scoring, 0ms rollback, DLS, 3-decimal NRR, OBS overlays |
-| `06` | [**ProjectPulse**](https://github.com/manvenpratap/ProjectPulse) | Public | React 19, TypeScript, SheetJS | `226` | Local-first PM workstation, executive cockpit, Gantt, RAID, Excel sync |
-| `07` | [**ProjectPulse-Html**](https://github.com/manvenpratap/ProjectPulse-Html) ★1 | Public | Vanilla HTML5, JS, CSS, IndexedDB | `606` | Zero-server ~80k LOC PM monolith with compiled Archify diagrams |
-| `08` | [**loglens**](https://github.com/manvenpratap/loglens) | Public | HTML5, Web Workers, Streams API | `296` | Privacy-first browser trace waterfalls, call trees, regex workbench |
-| `09` | [**Synodix**](https://github.com/manvenpratap/Synodix) | Public | TypeScript, Python, SwissEph, DE421 | `154` | Dual-engine celestial mechanics cross-validating 9 world traditions |
-| `10` | [**DataForge**](https://github.com/manvenpratap/DataForge) | Public | HTML, Python, JS | `4` | Single-file, browser-local spreadsheet explorer & live dashboard |
-| `11` | `TheTataStory` | Private | Three.js, WebGL, GLSL | — | 159-year corporate cash-flow & trusts ownership research terminal (1868–2026) |
-| `12` | `SkyDex` | Private | Three.js, R3F, ADS-B, Gemini AI | — | Live-aircraft celestial intercept globe & real-time telemetry HUD |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/repo-index-header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/repo-index-header-light.svg" />
+  <img alt="Repository Index — 10 Public, 2 Private, 2,881 Commits" src="assets/repo-index-header-dark.svg" width="100%" />
+</picture>
+<a href="https://github.com/manvenpratap/codelens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-01-codelens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-01-codelens-light.svg" /><img alt="01 codelens (Public) — Offline AST, 3D City, call graphs and blast-radius Sankey" src="assets/repo-01-codelens-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/JavaLens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-02-javalens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-02-javalens-light.svg" /><img alt="02 JavaLens ★1 (Public) — Zero-dependency AST static analysis, semantic diff and merge" src="assets/repo-02-javalens-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/Vaultra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-03-vaultra-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-03-vaultra-light.svg" /><img alt="03 Vaultra (Public) — Multi-broker family desk, ITR 112A and 111A, AIS, F&O audit" src="assets/repo-03-vaultra-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/CricOS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-04-cricos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-04-cricos-light.svg" /><img alt="04 CricOS (Public) — MCC 42-Law FSM, live SSE broadcasts, double-entry GST ledger" src="assets/repo-04-cricos-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/TallyPitch"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-05-tallypitch-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-05-tallypitch-light.svg" /><img alt="05 TallyPitch (Public) — Ad-free cricket scoring, 0ms rollback, DLS, NRR, OBS overlays" src="assets/repo-05-tallypitch-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/ProjectPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-06-projectpulse-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-06-projectpulse-light.svg" /><img alt="06 ProjectPulse (Public) — Local-first PM cockpit, Gantt, RAID and Excel sync workstation" src="assets/repo-06-projectpulse-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/ProjectPulse-Html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-07-projectpulse-html-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-07-projectpulse-html-light.svg" /><img alt="07 ProjectPulse-Html ★1 (Public) — Zero-server ~80k LOC PM monolith with Archify diagrams" src="assets/repo-07-projectpulse-html-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/loglens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-08-loglens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-08-loglens-light.svg" /><img alt="08 loglens (Public) — Browser-local trace waterfalls, call trees and query workbench" src="assets/repo-08-loglens-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/Synodix"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-09-synodix-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-09-synodix-light.svg" /><img alt="09 Synodix (Public) — Dual-engine ephemeris cross-validating 9 world traditions" src="assets/repo-09-synodix-dark.svg" width="100%" /></picture></a>
+<a href="https://github.com/manvenpratap/DataForge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-10-dataforge-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-10-dataforge-light.svg" /><img alt="10 DataForge (Public) — Single-file spreadsheet explorer and live browser dashboard" src="assets/repo-10-dataforge-dark.svg" width="100%" /></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-11-thetatastory-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-11-thetatastory-light.svg" /><img alt="11 TheTataStory (Private) — 159-year cash-flow and trusts research terminal (1868–2026)" src="assets/repo-11-thetatastory-dark.svg" width="100%" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-12-skydex-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-12-skydex-light.svg" /><img alt="12 SkyDex (Private) — Live-aircraft celestial intercept globe and telemetry HUD" src="assets/repo-12-skydex-dark.svg" width="100%" /></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/repo-index-footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/repo-index-footer-light.svg" />
+  <img alt="Repository Index Footer — Click any public row to open repository" src="assets/repo-index-footer-dark.svg" width="100%" />
+</picture>
 
 ---
 

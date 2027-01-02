@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="34" viewBox="0 0 1200 34" role="img" aria-label="Repository Index Footer">
+  <defs><style>.tnum { font-variant-numeric: tabular-nums; }</style></defs>
+  <rect width="1200" height="34" fill="#0A0A0A"/>
+  <rect x="0.5" y="0.5" width="1199" height="33" fill="none" stroke="#444444" stroke-width="1"/>
+  <text x="20" y="21" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#9A9A9A">Click any public row to open its repository · Private builds are showcased in Selected Work above.</text>
+  <text class="tnum" x="1174" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono','Menlo','DejaVu Sans Mono',monospace" font-size="9.5" fill="#8C8C8C" letter-spacing="0.06em">BAR SCALE: 921 MAX (VAULTRA) · RED BAR ≥ 600</text>
+</svg>

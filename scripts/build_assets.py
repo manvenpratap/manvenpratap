@@ -11,7 +11,9 @@ Design system:
 
 from __future__ import annotations
 
+import html
 import math
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -281,6 +283,139 @@ def build_dispatch(mode: str) -> str:
   <text x="1032" y="123" font-family="{MONO_SVG}" font-size="10.5" fill="{p['dim']}" letter-spacing="0.06em">GURUGRAM, IN</text>
 </svg>
 '''
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4b. REPOSITORY INDEX (1200px dual-theme clickable Swiss-industrial strips)
+# ─────────────────────────────────────────────────────────────────────────────
+REPO_INDEX = [
+    ("01", "codelens", "https://github.com/manvenpratap/codelens", "Public", 0, "Java 17+ · Three.js · H2 · Lucene", 312, "Offline AST, 3D City, call graphs & blast-radius Sankey"),
+    ("02", "JavaLens", "https://github.com/manvenpratap/JavaLens", "Public", 1, "Java 17+ · Compiler Tree API", 90, "Zero-dependency AST static analysis, semantic diff & merge"),
+    ("03", "Vaultra", "https://github.com/manvenpratap/Vaultra", "Public", 0, "TS · Python · FastAPI · Next.js", 921, "Multi-broker family desk, ITR 112A & 111A, AIS, F&O audit"),
+    ("04", "CricOS", "https://github.com/manvenpratap/CricOS", "Public", 0, "TS · Fastify · Postgres · SSE", 183, "MCC 42-Law FSM, live SSE broadcasts, double-entry GST ledger"),
+    ("05", "TallyPitch", "https://github.com/manvenpratap/TallyPitch", "Public", 0, "HTML · TypeScript · PWA", 89, "Ad-free cricket scoring, 0ms rollback, DLS, NRR, OBS overlays"),
+    ("06", "ProjectPulse", "https://github.com/manvenpratap/ProjectPulse", "Public", 0, "React 19 · TypeScript · SheetJS", 226, "Local-first PM cockpit, Gantt, RAID & Excel sync workstation"),
+    ("07", "ProjectPulse-Html", "https://github.com/manvenpratap/ProjectPulse-Html", "Public", 1, "HTML5 · JS · CSS · IndexedDB", 606, "Zero-server ~80k LOC PM monolith with Archify diagrams"),
+    ("08", "loglens", "https://github.com/manvenpratap/loglens", "Public", 0, "HTML5 · Web Workers · Streams", 296, "Browser-local trace waterfalls, call trees & query workbench"),
+    ("09", "Synodix", "https://github.com/manvenpratap/Synodix", "Public", 0, "TS · Python · SwissEph · DE421", 154, "Dual-engine ephemeris cross-validating 9 world traditions"),
+    ("10", "DataForge", "https://github.com/manvenpratap/DataForge", "Public", 0, "HTML · Python · JavaScript", 4, "Single-file spreadsheet explorer & live browser dashboard"),
+    ("11", "TheTataStory", None, "Private", 0, "Three.js · WebGL · GLSL", None, "159-year cash-flow & trusts research terminal (1868–2026)"),
+    ("12", "SkyDex", None, "Private", 0, "Three.js · R3F · ADS-B · Gemini", None, "Live-aircraft celestial intercept globe & telemetry HUD"),
+]
+
+
+def build_repo_index_header(mode: str) -> str:
+    p = THEMES[mode]
+    w, h = 1200, 74
+    total_commits = sum(r[6] for r in REPO_INDEX if r[6] is not None)
+    pub_count = sum(1 for r in REPO_INDEX if r[3] == "Public")
+    priv_count = len(REPO_INDEX) - pub_count
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Repository Index — {pub_count} Public, {priv_count} Private, {total_commits:,} Commits">
+  <defs><style>.tnum {{ font-variant-numeric: tabular-nums; }}</style></defs>
+  <rect width="{w}" height="{h}" fill="{p['bg']}"/>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" fill="none" stroke="{p['rule_hi']}" stroke-width="1"/>
+  <rect x="0" y="0" width="{w}" height="40" fill="{p['panel']}"/>
+  <line x1="0" y1="40" x2="{w}" y2="40" stroke="{p['rule']}" stroke-width="1"/>
+  <rect x="0" y="0" width="6" height="40" fill="{p['accent']}"/>
+  <text x="20" y="24" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p['fg']}" letter-spacing="0.1em">REPOSITORY INDEX</text>
+  <text class="tnum" x="1174" y="24" text-anchor="end" font-family="{MONO_SVG}" font-size="10.5" font-weight="700" fill="{p['accent_text']}" letter-spacing="0.08em">{pub_count} PUBLIC · {priv_count} PRIVATE · {total_commits:,} COMMITS</text>
+  <text x="28" y="62" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">#</text>
+  <text x="68" y="62" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">REPOSITORY</text>
+  <text x="268" y="62" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">ACCESS</text>
+  <text x="364" y="62" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">PRIMARY STACK</text>
+  <text x="672" y="62" text-anchor="end" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">COMMITS</text>
+  <text x="758" y="62" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">CORE CAPABILITY</text>
+  <text x="1174" y="62" text-anchor="end" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p['dim']}" letter-spacing="0.09em">OPEN</text>
+</svg>
+'''
+
+
+def build_repo_row(row: tuple, idx: int, mode: str) -> str:
+    num, name, url, access, stars, stack, commits, desc = row
+    p = THEMES[mode]
+    w, h = 1200, 48
+    max_commits = max(r[6] for r in REPO_INDEX if r[6] is not None)
+    bg = p["panel"] if idx % 2 == 0 else p["panel2"]
+    is_priv = access == "Private"
+    rail = p["accent"] if is_priv else p["rule_hi"]
+
+    name_x = 68
+    star_svg = ""
+    if stars > 0:
+        # Place crisp star pill right after estimated bold name width
+        sx = name_x + int(len(name) * 7.8) + 12
+        star_svg = (
+            f'<rect x="{sx}" y="15" width="32" height="18" fill="{p["bg"]}" stroke="{p["rule_hi"]}" stroke-width="1"/>'
+            f'<text class="tnum" x="{sx+16}" y="27.5" text-anchor="middle" font-family="{MONO_SVG}" font-size="9.5" font-weight="700" fill="{p["fg"]}">★{stars}</text>'
+        )
+
+    pill_border = p["accent"] if is_priv else p["rule_hi"]
+    pill_dot = p["accent"] if is_priv else p["green"]
+    pill_txt = p["accent_text"] if is_priv else p["muted"]
+    pill_label = "PRIVATE" if is_priv else "PUBLIC"
+
+    if commits is None:
+        comm_svg = (
+            f'<text x="672" y="28" text-anchor="end" font-family="{MONO_SVG}" font-size="11" fill="{p["dim"]}">—</text>'
+            f'<rect x="684" y="22" width="52" height="4" fill="{p["rule"]}"/>'
+        )
+    else:
+        bar_w = max(2, round(52 * commits / max_commits))
+        bar_fill = p["accent"] if commits >= 600 else p["fg"]
+        comm_svg = (
+            f'<text class="tnum" x="672" y="28" text-anchor="end" font-family="{MONO_SVG}" font-size="11" font-weight="700" fill="{p["fg"]}">{commits}</text>'
+            f'<rect x="684" y="22" width="52" height="4" fill="{p["rule"]}"/>'
+            f'<rect x="684" y="22" width="{bar_w}" height="4" fill="{bar_fill}"/>'
+        )
+
+    cue_svg = (
+        f'<text x="1174" y="28" text-anchor="end" font-family="{MONO_SVG}" font-size="11" fill="{p["dim"]}">—</text>'
+        if is_priv
+        else f'<text x="1174" y="29" text-anchor="end" font-family="{MONO_SVG}" font-size="13" font-weight="700" fill="{p["accent_text"]}">↗</text>'
+    )
+
+    label = html.escape(f"{num} {name} ({access}) — {desc}")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">
+  <defs><style>.tnum {{ font-variant-numeric: tabular-nums; }}</style></defs>
+  <rect width="{w}" height="{h}" fill="{bg}"/>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" fill="none" stroke="{p['rule']}" stroke-width="1"/>
+  <rect x="0" y="0" width="4" height="{h}" fill="{rail}"/>
+  <text class="tnum" x="28" y="28" font-family="{MONO_SVG}" font-size="10.5" fill="{p['dim']}" letter-spacing="0.06em">{num}</text>
+  <text x="{name_x}" y="28.5" font-family="{SANS_SVG}" font-size="13.5" font-weight="700" fill="{p['fg']}" letter-spacing="-0.01em">{html.escape(name)}</text>
+  {star_svg}
+  <rect x="268" y="14" width="68" height="20" fill="{p['bg']}" stroke="{pill_border}" stroke-width="1"/>
+  <rect x="276" y="22" width="4" height="4" fill="{pill_dot}"/>
+  <text x="286" y="27.5" font-family="{MONO_SVG}" font-size="8.8" font-weight="700" fill="{pill_txt}" letter-spacing="0.07em">{pill_label}</text>
+  <text x="364" y="28" font-family="{MONO_SVG}" font-size="10" fill="{p['muted']}">{html.escape(stack)}</text>
+  {comm_svg}
+  <text x="758" y="28" font-family="{SANS_SVG}" font-size="11.5" fill="{p['muted']}">{html.escape(desc)}</text>
+  {cue_svg}
+</svg>
+'''
+
+
+def build_repo_index_footer(mode: str) -> str:
+    p = THEMES[mode]
+    w, h = 1200, 34
+    max_commits = max(r[6] for r in REPO_INDEX if r[6] is not None)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Repository Index Footer">
+  <defs><style>.tnum {{ font-variant-numeric: tabular-nums; }}</style></defs>
+  <rect width="{w}" height="{h}" fill="{p['bg']}"/>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" fill="none" stroke="{p['rule_hi']}" stroke-width="1"/>
+  <text x="20" y="21" font-family="{SANS_SVG}" font-size="10.5" fill="{p['muted']}">Click any public row to open its repository · Private builds are showcased in Selected Work above.</text>
+  <text class="tnum" x="1174" y="21" text-anchor="end" font-family="{MONO_SVG}" font-size="9.5" fill="{p['dim']}" letter-spacing="0.06em">BAR SCALE: {max_commits} MAX (VAULTRA) · RED BAR ≥ 600</text>
+</svg>
+'''
+
+
+def write_repo_index_assets() -> None:
+    for mode in ("dark", "light"):
+        (ASSETS / f"repo-index-header-{mode}.svg").write_text(build_repo_index_header(mode))
+        (ASSETS / f"repo-index-footer-{mode}.svg").write_text(build_repo_index_footer(mode))
+        for idx, row in enumerate(REPO_INDEX):
+            slug = f"repo-{row[0]}-{row[1].lower()}-{mode}.svg"
+            (ASSETS / slug).write_text(build_repo_row(row, idx, mode))
+    print(f"Wrote {2 * (len(REPO_INDEX) + 2)} repo-index SVGs.")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -677,4 +812,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--repo-index" in sys.argv:
+        write_repo_index_assets()
+    else:
+        main()
