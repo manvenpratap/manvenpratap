@@ -393,9 +393,6 @@ def main() -> None:
     LL_SCR = Path("/Volumes/Study/Projects/loglens/scratch")
     AS_SS = Path("/Volumes/Study/Projects/Astrology/tests/screenshots")
 
-    tata_seq = sorted(TATA_FRAMES.glob("f_*.png"))[::3]  # 10 smooth live frames
-    tata_seq = tata_seq + list(reversed(tata_seq[1:-1]))  # seamless ping-pong
-
     specs = [
         {
             "spec_id": "SPEC-01",
@@ -546,7 +543,7 @@ def main() -> None:
             "spec_id": "SPEC-08",
             "out": "exhibit-08-tata-story.gif",
             "title": "The Tata Story: 159-Yr Atlas",
-            "metrics": "PRIVATE · 33 ENTITIES · LIVE 3D",
+            "metrics": "PRIVATE · 33 ENTITIES · 1868–2026",
             "stack": "Three.js · WebGL · GLSL · Archify",
             "mode": "card_depth",
             "is_private": True,
@@ -555,7 +552,7 @@ def main() -> None:
             "max_colors": 192,
             "scenes": [
                 {"path": TS / "full_odyssey_hero.png", "label": "HERITAGE ATLAS (1868–2026)", "crop": (0.0, 0.0, 1.0, 0.96), "fit": "contain", "bg": (4, 8, 16)},
-                {"live_frames": tata_seq, "label": "LIVE 3D CAPITAL COSMOS", "crop": (0.0, 0.115, 1.0, 0.91)},
+                {"path": M / "04_the_tata_story/06_financial_dossiers_matrix.png", "label": "HISTORICAL LANDSCAPE MATRIX", "crop": (0.12, 0.04, 0.99, 0.96), "fit": "contain", "bg": (11, 15, 23)},
                 {"path": TS / "updated_dynasty_section.png", "label": "HOUSE OF TATA & MISTRY MATRIX", "crop": (0.03, 0.13, 0.97, 0.87), "fit": "contain", "bg": (10, 14, 22)},
                 {"path": TS / "full_terminal_view0.png", "label": "TCS CASH PUMP & HOLDCO", "crop": (0.0, 0.12, 1.0, 0.96), "fit": "contain", "bg": (9, 13, 21)},
                 {"path": TS / "cash_pump_diagram.png", "label": "PHILANTHROPY & 17 HOSPITALS", "crop": (0.0, 0.05, 1.0, 0.97), "fit": "contain", "bg": (10, 14, 22)},

@@ -67,7 +67,7 @@ I build production tools that handle money, data, and scale. AI makes me faster;
 
 <br />
 
-<img alt="SPEC-08 The Tata Story — 10-scene demo reel (Private Build): Heritage Atlas, live orbiting 3D Capital Cosmos, House of Tata & Mistry Matrix, TCS Cash Pump, Philanthropy & 17 Hospitals, 33 Operating Entities, 159-Yr Epochs Chronicle, 25-Yr Capital Engine, Capital Drains Breakdown, and Company Atlas" src="assets/exhibit-08-tata-story.gif" width="100%" />
+<img alt="SPEC-08 The Tata Story — 10-scene demo reel (Private Build): Heritage Atlas, Historical Landscape Matrix, House of Tata & Mistry Matrix, TCS Cash Pump, Philanthropy & 17 Hospitals, 33 Operating Entities, 159-Yr Epochs Chronicle, 25-Yr Capital Engine, Capital Drains Breakdown, and Company Atlas" src="assets/exhibit-08-tata-story.gif" width="100%" />
 
 ---
 
