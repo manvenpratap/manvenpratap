@@ -50,7 +50,14 @@ def prep_img(sp: dict, dest: Path, tw: int = STAGE_W, th: int = VIEW_H) -> str:
     return dest.resolve().as_uri()
 
 
-def encode_concat_gif(frame_dir: Path, durations_ms: list[int], out_gif: Path, max_colors: int = 256) -> None:
+def encode_concat_gif(
+    frame_dir: Path,
+    durations_ms: list[int],
+    out_gif: Path,
+    max_colors: int = 256,
+    scale_w: int | None = None,
+    stats_mode: str = "full",
+) -> None:
     frames = sorted(frame_dir.glob("f_*.png"))
     assert len(frames) == len(durations_ms), f"{len(frames)} vs {len(durations_ms)}"
     lst = frame_dir / "list.txt"
@@ -58,14 +65,16 @@ def encode_concat_gif(frame_dir: Path, durations_ms: list[int], out_gif: Path, m
     lines.append(f"file '{frames[-1].resolve()}'")
     lst.write_text("\n".join(lines) + "\n")
     pal = frame_dir / "pal.png"
+    scale_prefix = f"scale={scale_w}:-1:flags=lanczos," if scale_w else ""
     subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
-         "-vf", f"palettegen=max_colors={max_colors}:stats_mode=full", str(pal)],
+         "-vf", f"{scale_prefix}palettegen=max_colors={max_colors}:stats_mode={stats_mode}", str(pal)],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
+    lavfi = f"[0:v]{scale_prefix}paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" if scale_w else "paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle"
     subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(pal),
-         "-lavfi", "paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", "-loop", "0", str(out_gif)],
+         "-lavfi", lavfi, "-loop", "0", str(out_gif)],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     mb = out_gif.stat().st_size / (1024 * 1024)
@@ -95,9 +104,9 @@ STAGE_HTML = r"""<!doctype html>
   .chap { color: #EAEAEA; font-family: 'JetBrains Mono','Menlo',monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; }
   .chap-num { color: #FF5252; margin-right: 8px; }
   .stack { margin-left: 14px; color: #8C8C8C; font-family: 'JetBrains Mono','Menlo',monospace; font-size: 10px; letter-spacing: 0.05em; }
-  .pips { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-  .pip { width: 14px; height: 4px; background: #333333; }
-  .pip.active { background: #FF2A2A; width: 24px; }
+  .pips { margin-left: auto; display: flex; gap: 5px; align-items: center; }
+  .pip { width: 11px; height: 4px; background: #333333; }
+  .pip.active { background: #FF2A2A; width: 20px; }
   /* Mobile carousel */
   .carousel-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #111c26 0%, #070a0f 75%); }
   .phone { position: absolute; top: 18px; width: 206px; height: 424px; left: 377px; background: #10141c; border: 1px solid #444; box-shadow: 0 24px 60px rgba(0,0,0,0.65); padding: 5px; overflow: hidden; will-change: transform, opacity, filter; }
@@ -369,11 +378,22 @@ def render_demo_gif(browser, spec: dict, tmp_root: Path) -> None:
             fidx += 1
 
     pg.close()
-    encode_concat_gif(frame_dir, durations, ASSETS / spec["out"], max_colors=spec.get("max_colors", 256))
+    encode_concat_gif(
+        frame_dir,
+        durations,
+        ASSETS / spec["out"],
+        max_colors=spec.get("max_colors", 256),
+        scale_w=spec.get("scale_w"),
+        stats_mode=spec.get("stats_mode", "full"),
+    )
 
 
 def main() -> None:
-    tata_seq = sorted(TATA_FRAMES.glob("f_*.png"))[::2]  # 14 smooth live frames
+    CL_E2E = Path("/Volumes/Study/Projects/codelens/e2e-tests/screenshots")
+    LL_SCR = Path("/Volumes/Study/Projects/loglens/scratch")
+    AS_SS = Path("/Volumes/Study/Projects/Astrology/tests/screenshots")
+
+    tata_seq = sorted(TATA_FRAMES.glob("f_*.png"))[::3]  # 10 smooth live frames
     tata_seq = tata_seq + list(reversed(tata_seq[1:-1]))  # seamless ping-pong
 
     specs = [
@@ -384,10 +404,18 @@ def main() -> None:
             "metrics": "312 COMMITS · 100% OFFLINE",
             "stack": "Java 17+ · Three.js · H2 · Lucene",
             "mode": "whip_left",
+            "fade_steps": 2,
+            "hold_ms": 1500,
+            "max_colors": 192,
             "scenes": [
                 {"path": M / "01_codelens/02_3d_software_city_macro.png", "label": "3D SOFTWARE CITY"},
                 {"path": M / "01_codelens/10_cyber_dark_cockpit_full.png", "label": "CALL HIERARCHY GRAPH"},
+                {"path": CL_E2E / "1440_viz_chord_arch.png", "label": "CHORD DEPENDENCY RING"},
+                {"path": CL_E2E / "1440_viz_galaxy3d_arch.png", "label": "3D GALAXY TOPOLOGY"},
+                {"path": M / "01_codelens/03_dsm_dependency_matrix.png", "label": "DSM DEPENDENCY MATRIX"},
                 {"path": M / "01_codelens/04_blast_radius_sankey_flow.png", "label": "BLAST-RADIUS SANKEY"},
+                {"path": M / "01_codelens/05_codestory_execution_storylines.png", "label": "CODESTORY STORYLINES"},
+                {"path": M / "01_codelens/06_knowledge_base_catalog.png", "label": "KNOWLEDGE BASE CATALOG"},
                 {"path": M / "01_codelens/07_change_risk_behavioral_hotspots.png", "label": "CHANGE-RISK HOTSPOTS"},
                 {"path": M / "01_codelens/08_monaco_syntax_source_editor.png", "label": "MONACO AST SOURCE"},
             ],
@@ -399,9 +427,14 @@ def main() -> None:
             "metrics": "921 COMMITS · LINEAR THEME",
             "stack": "TypeScript · FastAPI · Next.js",
             "mode": "modal_on_last",
+            "fade_steps": 3,
+            "hold_ms": 1650,
             "scenes": [
                 {"path": MT / "yield_hub_spectrum_dusk.png", "label": "MARGIN, ALGOS & TAX HUB", "transform": "vaultra_anon", "fit": "contain", "bg": (16, 19, 35)},
                 {"path": MT / "p1_spectrum_dusk.png", "label": "WEALTH & OPPORTUNITY HUB", "crop": (0.185, 0.145, 1.0, 0.99), "fit": "contain", "bg": (16, 19, 35)},
+                {"path": MT / "mb_ticker_autocomplete.png", "label": "80PT MULTIBAGGER SCREENER", "crop": (0.185, 0.145, 1.0, 0.99), "fit": "contain", "bg": (16, 19, 35)},
+                {"path": MT / "rui_verify_rrg_mobile_dusk.png", "label": "SECTOR ROTATION RADAR", "crop": (0.0, 0.125, 1.0, 0.99), "fit": "contain", "bg": (16, 19, 35)},
+                {"path": MT / "algo_controls_mobile.png", "label": "ALGO SIZING & RISK POSTURE", "crop": (0.0, 0.0, 1.0, 0.85), "fit": "contain", "bg": (16, 19, 35)},
                 {"path": MT / "pair_modal_desktop_dusk.png", "label": "STAT-ARB PAIR BASKET", "fit": "contain", "bg": (21, 24, 45)},
             ],
         },
@@ -412,13 +445,22 @@ def main() -> None:
             "metrics": "183 COMMITS · DARK STADIUM",
             "stack": "TypeScript · Fastify · Postgres · SSE",
             "mode": "mobile_carousel",
-            "hold_ms": 1700,
+            "fade_steps": 2,
+            "hold_ms": 1450,
+            "max_colors": 160,
+            "scale_w": 864,
+            "stats_mode": "diff",
             "scenes": [
                 {"path": CR / "mobile_theme_stadium.png", "label": "LIVE MATCH (142/3)"},
                 {"path": CR / "mobile_scoring_studio.png", "label": "DARK SCORER PAD"},
                 {"path": CR / "mobile_wagon_wheel.png", "label": "8-ZONE WAGON WHEEL"},
                 {"path": CR / "mobile_wagon_picker_sheet.png", "label": "SHOT PICKER SHEET", "crop": (0.0, 0.13, 1.0, 1.0), "fit": "contain", "bg": (10, 14, 22)},
-                {"path": CR / "test_59_mobile_contrast_stadium.png", "label": "PLAYER PROFILE (98.4)", "crop": (0.0, 0.145, 1.0, 1.0), "fit": "contain", "bg": (10, 14, 20)},
+                {"path": CR / "mobile_extra_picker_noball.png", "label": "NO-BALL & FREE-HIT", "crop": (0.0, 0.13, 1.0, 1.0), "fit": "contain", "bg": (10, 14, 22)},
+                {"path": CR / "08_mobile_native_view.png", "label": "LIVE OVER TIMELINE"},
+                {"path": CR / "09_mobile_persona_sheet.png", "label": "8-PERSONA SWITCHER"},
+                {"path": CR / "10_mobile_charts_active.png", "label": "SCORECARD & BATTING"},
+                {"path": CR / "11_mobile_profile_athletic_card.png", "label": "PLAYER PROFILE (98.4)"},
+                {"path": CR / "12_mobile_squad_player_selected.png", "label": "CAPTAIN & SQUAD HUB"},
             ],
         },
         {
@@ -428,11 +470,17 @@ def main() -> None:
             "metrics": "606+226 COMMITS · 1★ · OFFLINE",
             "stack": "Vanilla JS · React 19 · SheetJS",
             "mode": "deck_up",
+            "fade_steps": 2,
+            "hold_ms": 1550,
+            "max_colors": 224,
             "scenes": [
                 {"path": M / "09_projectpulse/01_overview_dashboard.png", "label": "EXECUTIVE STEERING COCKPIT"},
                 {"path": M / "09_projectpulse/02_gantt_scheduler.png", "label": "CRITICAL-PATH GANTT"},
-                {"path": M / "09_projectpulse/06_weekly_scheduler.png", "label": "RESOURCE CAPACITY HEATMAP"},
+                {"path": M / "09_projectpulse/03_software_deliveries.png", "label": "SOFTWARE DELIVERIES"},
+                {"path": M / "09_projectpulse/06_weekly_scheduler.png", "label": "WEEKLY CAPACITY SCHEDULER"},
+                {"path": M / "09_projectpulse/08_defect_tracker.png", "label": "DEFECT TRACKER"},
                 {"path": M / "09_projectpulse/09_reports_boardpack.png", "label": "BOARDPACK REPORT"},
+                {"path": M / "09_projectpulse/10_activity_audit_log.png", "label": "ACTIVITY AUDIT LOG"},
             ],
         },
         {
@@ -442,11 +490,18 @@ def main() -> None:
             "metrics": "296 COMMITS · ZERO UPLOAD",
             "stack": "HTML5 · Web Workers · Streams API",
             "mode": "whip_left",
+            "fade_steps": 2,
+            "hold_ms": 1500,
+            "max_colors": 224,
             "scenes": [
+                {"path": M / "08_loglens/01_landing_onboarding.png", "label": "ZERO-UPLOAD DROP ZONE"},
                 {"path": M / "08_loglens/04_split_view.png", "label": "SPLIT WATERFALL & CALL TREE"},
-                {"path": M / "08_loglens/07_graph_topology.png", "label": "TRACE TOPOLOGY GRAPH"},
+                {"path": M / "08_loglens/05_trace_navigator.png", "label": "TRACE NAVIGATOR"},
                 {"path": M / "08_loglens/06_statistics_dashboard.png", "label": "SLA & LATENCY STATS"},
+                {"path": M / "08_loglens/07_graph_topology.png", "label": "TRACE TOPOLOGY GRAPH"},
                 {"path": M / "08_loglens/08_query_workbench.png", "label": "QUERY WORKBENCH"},
+                {"path": LL_SCR / "polish_11_config.png", "label": "RULES & PARSING STUDIO"},
+                {"path": LL_SCR / "polish_12_theme_drawer.png", "label": "MULTI-THEME STUDIO"},
             ],
         },
         {
@@ -456,11 +511,14 @@ def main() -> None:
             "metrics": "154 COMMITS · 9 TRADITIONS",
             "stack": "Python · FastAPI · JPL DE421",
             "mode": "card_depth",
+            "fade_steps": 3,
+            "hold_ms": 1750,
             "scenes": [
+                {"path": M / "05_synodix/01_observatory_shell_entry.png", "label": "OBSERVATORY CALIBRATION"},
+                {"path": AS_SS / "dark_mode_after.png", "label": "LIVE SKY ASTROLABE"},
                 {"path": M / "05_synodix/02_traditions_matrix_9_systems.png", "label": "9-TRADITION KUNDALI DECK"},
-                {"path": M / "05_synodix/05_harmonic_aspect_radars.png", "label": "CONSENSUS RADAR MATRIX"},
+                {"path": M / "05_synodix/04_3cluster_consensus_matrix.png", "label": "3-CLUSTER CONSENSUS RADAR"},
                 {"path": M / "05_synodix/07_executive_reading_dossier.png", "label": "CORROBORATION DOSSIER"},
-                {"path": M / "05_synodix/06_ephemeris_verification_jpl.png", "label": "JPL DE421 VERIFICATION"},
             ],
         },
         {
@@ -470,10 +528,17 @@ def main() -> None:
             "metrics": "89 COMMITS · 0MS ROLLBACK",
             "stack": "HTML · TypeScript · DLS · OBS",
             "mode": "whip_left",
+            "fade_steps": 2,
+            "hold_ms": 1500,
+            "max_colors": 224,
             "scenes": [
                 {"path": M / "03_tallypitch/01_ball_by_ball_scoring_console.png", "label": "LIVE SCORING CONSOLE", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
-                {"path": M / "03_tallypitch/05_tournament_standings_nrr.png", "label": "TOURNAMENTS & ICC NRR", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
                 {"path": M / "03_tallypitch/03_digital_scorecard_breakdown.png", "label": "DIGITAL SCORECARD", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+                {"path": M / "03_tallypitch/05_tournament_standings_nrr.png", "label": "TOURNAMENTS & ICC NRR", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+                {"path": M / "03_tallypitch/06_team_rosters_player_profiles.png", "label": "ROSTERS & PLAYER PROFILES", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+                {"path": M / "03_tallypitch/07_match_setup_toss_wizard.png", "label": "MATCH SETUP WIZARD", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+                {"path": M / "03_tallypitch/08_playing_xi_team_sheets.png", "label": "VIRTUAL TOSS & PLAYING XI", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
+                {"path": M / "03_tallypitch/09_innings_transition_breakdown.png", "label": "OPENERS & INNINGS START", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
                 {"path": M / "03_tallypitch/10_community_match_center.png", "label": "COMMUNITY MATCHMAKING", "crop": (0.14, 0.0, 0.86, 1.0), "fit": "contain", "bg": (9, 14, 26)},
             ],
         },
@@ -481,17 +546,24 @@ def main() -> None:
             "spec_id": "SPEC-08",
             "out": "exhibit-08-tata-story.gif",
             "title": "The Tata Story: 159-Yr Atlas",
-            "metrics": "PRIVATE · 32 ENTITIES · LIVE 3D",
+            "metrics": "PRIVATE · 33 ENTITIES · LIVE 3D",
             "stack": "Three.js · WebGL · GLSL · Archify",
             "mode": "card_depth",
             "is_private": True,
-            "hold_ms": 2100,
+            "fade_steps": 2,
+            "hold_ms": 1550,
+            "max_colors": 192,
             "scenes": [
                 {"path": TS / "full_odyssey_hero.png", "label": "HERITAGE ATLAS (1868–2026)", "crop": (0.0, 0.0, 1.0, 0.96), "fit": "contain", "bg": (4, 8, 16)},
                 {"live_frames": tata_seq, "label": "LIVE 3D CAPITAL COSMOS", "crop": (0.0, 0.115, 1.0, 0.91)},
                 {"path": TS / "updated_dynasty_section.png", "label": "HOUSE OF TATA & MISTRY MATRIX", "crop": (0.03, 0.13, 0.97, 0.87), "fit": "contain", "bg": (10, 14, 22)},
                 {"path": TS / "full_terminal_view0.png", "label": "TCS CASH PUMP & HOLDCO", "crop": (0.0, 0.12, 1.0, 0.96), "fit": "contain", "bg": (9, 13, 21)},
+                {"path": TS / "cash_pump_diagram.png", "label": "PHILANTHROPY & 17 HOSPITALS", "crop": (0.0, 0.05, 1.0, 0.97), "fit": "contain", "bg": (10, 14, 22)},
+                {"path": TS / "full_odyssey_entities.png", "label": "33 OPERATING ENTITIES", "crop": (0.0, 0.05, 1.0, 0.97), "fit": "contain", "bg": (9, 13, 21)},
+                {"path": TS / "timeline_alternating.png", "label": "159-YR EPOCHS CHRONICLE", "crop": (0.0, 0.04, 1.0, 0.96), "fit": "contain", "bg": (9, 13, 21)},
                 {"path": M / "04_the_tata_story/02_capital_allocation_engine.png", "label": "25-YR CAPITAL ENGINE", "crop": (0.12, 0.04, 0.99, 0.96), "fit": "contain", "bg": (11, 15, 23)},
+                {"path": M / "04_the_tata_story/03_operating_companies_matrix.png", "label": "CAPITAL DRAINS BREAKDOWN", "crop": (0.12, 0.04, 0.99, 0.96), "fit": "contain", "bg": (11, 15, 23)},
+                {"path": M / "04_the_tata_story/09_modern_semiconductor_transformation.png", "label": "COMPANY ATLAS (27 ENTITIES)", "crop": (0.12, 0.04, 0.99, 0.96), "fit": "contain", "bg": (11, 15, 23)},
             ],
         },
     ]
