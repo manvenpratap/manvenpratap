@@ -107,23 +107,3 @@ I build production tools that handle money, data, and scale. AI makes me faster;
   <source media="(prefers-color-scheme: light)" srcset="assets/ops-map-light.svg" />
   <img alt="Global Onsite Delivery — Berne, Jerusalem, Gurugram, Yangon" src="assets/ops-map-dark.svg" width="100%" />
 </picture>
-
----
-
-### Engagement & Contact
-
-| Track | Duration | Fixed Fee | Deliverable |
-| :--- | :---: | :--- | :--- |
-| **01 · Paid Audit & Discovery** | `3–5 days` | `$800–$1,500` · `₹65k–₹1.25L` | Architecture blueprint, data & money flow audit, scoped build plan |
-| **02 · Feature Sprint** | `1–2 weeks` | `$1,500–$3,000` · `₹1.25L–₹2.5L` | Fixed-scope production feature with tests & handover |
-| **03 · MVP Sprint** | `4–6 weeks` | `$6,000–$12,000` · `₹5L–₹10L` | Working app, weekly demos, deployed & documented |
-| **04 · Advisory** | `Flexible` | `$60–$90 per hr` | Securities processing, Java modernization, AI-assisted delivery |
-
-> **Contact:** [github.com/manvenpratap](https://github.com/manvenpratap) · [linkedin.com/in/manvenpratapsingh](https://www.linkedin.com/in/manvenpratapsingh/)
-> Send the idea or the one workflow you want fixed. I'll reply with a scoped paid audit.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dispatch-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/dispatch-light.svg" />
-  <img alt="Availability and contact — Manvendra Pratap Singh" src="assets/dispatch-dark.svg" width="100%" />
-</picture>
